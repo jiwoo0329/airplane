@@ -1,0 +1,220 @@
+/* ==========================================================================
+   INTERLINK AVIA — Design Tokens
+   Concept: 절제된 럭셔리 (Restrained Luxury)
+   모든 색상/타이포/간격/모션 값의 단일 진실 공급원(Single Source of Truth)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Brand ---------- */
+  --brand-500: #82ae40;          /* Primary  rgba(130,174,64,1) */
+  --brand-600: #6d9535;
+  --brand-700: #557528;
+  --brand-800: #3e5a16;
+  --brand-900: #334b10;          /* Deep     rgb(51,75,16)      */
+  --brand-300: #a8cf6b;
+  --brand-200: #c8e3a0;
+  --brand-050: #f1f6e8;
+
+  /* ---------- Neutral (warm-tinted) ---------- */
+  --n-000: #ffffff;
+  --n-025: #fafaf7;
+  --n-050: #f4f4ef;
+  --n-100: #e9e9e1;
+  --n-200: #dcdcd2;
+  --n-300: #c2c2b6;
+  --n-400: #9a9a8c;
+  --n-500: #74746a;
+  --n-600: #5c6152;
+  --n-700: #3f4338;
+  --n-800: #262a20;
+  --n-900: #16190f;
+  --n-950: #0e120b;
+
+  /* ---------- Semantic : Light (default) ---------- */
+  --bg:            var(--n-025);
+  --bg-subtle:     var(--n-050);
+  --surface:       var(--n-000);
+  --surface-alt:   var(--n-050);
+  --fg:            var(--n-900);
+  --fg-muted:      var(--n-600);
+  --fg-faint:      var(--n-400);
+  --line:          var(--n-200);
+  --line-soft:     var(--n-100);
+  --accent:        var(--brand-500);
+  --accent-ink:    var(--brand-800);   /* 라이트 배경 위 초록 "텍스트" 전용 (대비 9:1) */
+  --accent-soft:   var(--brand-050);
+  --on-accent:     #0d1206;            /* 브랜드 그린 위에 얹는 글자색 */
+  --overlay:       rgba(14, 18, 11, 0.58);
+  --scrim-top:     rgba(14, 18, 11, 0.72);
+  --scrim-bottom:  rgba(14, 18, 11, 0.28);
+  --glass:         rgba(255, 255, 255, 0.72);
+  --glass-line:    rgba(22, 25, 15, 0.08);
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Wanted', 'NotoSansKR', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'NotoSansKR', 'Wanted', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    ui-monospace, 'SFMono-Regular', 'Consolas', monospace;
+
+  /* fluid scale — 390px ~ 1920px 기준 */
+  --fs-display: clamp(2.75rem, 1.30rem + 5.95vw, 6rem);      /* 44 → 96 */
+  --fs-h1:      clamp(2.125rem, 1.35rem + 3.20vw, 4rem);     /* 34 → 64 */
+  --fs-h2:      clamp(1.75rem, 1.30rem + 1.85vw, 2.75rem);   /* 28 → 44 */
+  --fs-h3:      clamp(1.25rem, 1.09rem + 0.65vw, 1.625rem);  /* 20 → 26 */
+  --fs-h4:      clamp(1.0625rem, 1.00rem + 0.26vw, 1.25rem); /* 17 → 20 */
+  --fs-lead:    clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+  --fs-body:    1rem;
+  --fs-sm:      0.9375rem;
+  --fs-xs:      0.8125rem;
+  --fs-eyebrow: 0.75rem;
+
+  --lh-tight: 1.08;
+  --lh-snug:  1.28;
+  --lh-base:  1.7;
+  --lh-loose: 1.85;
+
+  --ls-display: -0.03em;
+  --ls-tight:   -0.02em;
+  --ls-base:    -0.01em;
+  --ls-wide:    0.08em;
+  --ls-eyebrow: 0.22em;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+  --fw-black:   800;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;  --sp-4: 1rem;
+  --sp-5: 1.25rem;  --sp-6: 1.5rem;   --sp-8: 2rem;     --sp-10: 2.5rem;
+  --sp-12: 3rem;    --sp-16: 4rem;    --sp-20: 5rem;    --sp-24: 6rem;
+  --sp-32: 8rem;
+
+  --section-y:    clamp(5rem, 3.2rem + 7.4vw, 10rem);   /* 80 → 160 */
+  --section-y-sm: clamp(3.5rem, 2.6rem + 3.7vw, 6rem);  /* 56 → 96  */
+
+  /* ---------- Layout ---------- */
+  --container:      1320px;
+  --container-wide: 1560px;
+  --container-text: 780px;
+  --gutter:         clamp(1.25rem, 0.6rem + 2.7vw, 3.75rem); /* 20 → 60 */
+  --header-h:       84px;
+  --header-h-sm:    64px;
+
+  /* ---------- Radius (절제 — 작은 곡률) ---------- */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* ---------- Elevation (약~중, low-opacity) ---------- */
+  --shadow-xs: 0 1px 2px rgba(22, 25, 15, 0.05);
+  --shadow-sm: 0 2px 8px rgba(22, 25, 15, 0.06);
+  --shadow-md: 0 10px 30px rgba(22, 25, 15, 0.08);
+  --shadow-lg: 0 24px 60px rgba(22, 25, 15, 0.10);
+  --shadow-accent: 0 12px 32px rgba(130, 174, 64, 0.22);
+
+  /* ---------- Motion ---------- */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft:  cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast:   0.2s;
+  --dur-base:   0.4s;
+  --dur-slow:   0.7s;
+  --dur-xslow:  1.1s;
+
+  /* ---------- Z-index ---------- */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-menu: 450;   /* 헤더보다 아래 — 열린 상태에서도 햄버거 버튼이 눌려야 함 */
+  --z-header: 500;
+  --z-modal: 900;
+  --z-toast: 1000;
+}
+
+/* ==========================================================================
+   Dark theme
+   1) 사용자가 토글한 경우  : html[data-theme="dark"]
+   2) OS 설정을 따르는 경우 : prefers-color-scheme + data-theme 미지정
+   3) 섹션 단위 반전       : .inverse (라이트 테마 안에서도 다크 블록 사용)
+   ========================================================================== */
+
+html[data-theme='dark'],
+.inverse {
+  --bg:           var(--n-950);
+  --bg-subtle:    #131810;
+  --surface:      #171d13;
+  --surface-alt:  #1e251a;
+  --fg:           #f2f3ee;
+  --fg-muted:     #b0b5a6;
+  --fg-faint:     #7d8375;
+  --line:         rgba(242, 243, 238, 0.14);
+  --line-soft:    rgba(242, 243, 238, 0.08);
+  --accent:       var(--brand-500);
+  --accent-ink:   var(--brand-300);   /* 다크 배경 위 초록 텍스트 (대비 7:1+) */
+  --accent-soft:  rgba(130, 174, 64, 0.14);
+  --on-accent:    #0d1206;
+  --overlay:      rgba(6, 9, 4, 0.62);
+  --scrim-top:    rgba(6, 9, 4, 0.78);
+  --scrim-bottom: rgba(6, 9, 4, 0.35);
+  --glass:        rgba(19, 24, 16, 0.72);
+  --glass-line:   rgba(242, 243, 238, 0.10);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) {
+    --bg:           var(--n-950);
+    --bg-subtle:    #131810;
+    --surface:      #171d13;
+    --surface-alt:  #1e251a;
+    --fg:           #f2f3ee;
+    --fg-muted:     #b0b5a6;
+    --fg-faint:     #7d8375;
+    --line:         rgba(242, 243, 238, 0.14);
+    --line-soft:    rgba(242, 243, 238, 0.08);
+    --accent-ink:   var(--brand-300);
+    --accent-soft:  rgba(130, 174, 64, 0.14);
+    --overlay:      rgba(6, 9, 4, 0.62);
+    --scrim-top:    rgba(6, 9, 4, 0.78);
+    --scrim-bottom: rgba(6, 9, 4, 0.35);
+    --glass:        rgba(19, 24, 16, 0.72);
+    --glass-line:   rgba(242, 243, 238, 0.10);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+    color-scheme: dark;
+  }
+}
+
+/* 다크 테마 안에서 밝은 블록을 쓰고 싶을 때 */
+html[data-theme='dark'] .inverse,
+.inverse .inverse {
+  --bg:           var(--n-025);
+  --bg-subtle:    var(--n-050);
+  --surface:      var(--n-000);
+  --surface-alt:  var(--n-050);
+  --fg:           var(--n-900);
+  --fg-muted:     var(--n-600);
+  --fg-faint:     var(--n-400);
+  --line:         var(--n-200);
+  --line-soft:    var(--n-100);
+  --accent-ink:   var(--brand-800);
+  --accent-soft:  var(--brand-050);
+  --glass:        rgba(255, 255, 255, 0.72);
+  --glass-line:   rgba(22, 25, 15, 0.08);
+  color-scheme: light;
+}

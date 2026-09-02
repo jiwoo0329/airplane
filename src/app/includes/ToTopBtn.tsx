@@ -1,41 +1,42 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { IconArrowUp } from '@tabler/icons-react'
+import { ArrowUp } from 'lucide-react'
+import { useLenis } from 'lenis/react'
 
-export default function ToTopBtn() {
-  const [isVisible, setIsVisible] = useState(false)
+import { useI18n } from '@/i18n/LocaleProvider'
+
+export default function ToTopBtn () {
+  const [visible, setVisible] = useState(false)
+  const lenis = useLenis()
+  const { t } = useI18n()
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
-    }
+    const onScroll = () => setVisible(window.scrollY > 400)
 
-    window.addEventListener('scroll', toggleVisibility)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
 
-    return () => {
-      window.removeEventListener('scroll', toggleVisibility)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    })
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.1 })
+      return
+    }
+    // Lenis 초기화 전이라면 네이티브 스크롤로 대체합니다.
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <button
+      type='button'
       onClick={scrollToTop}
-      className={`to-top-btn ${isVisible ? 'visible' : ''}`}
-      aria-label='맨 위로 이동'
+      className={`to_top_btn ${visible ? 'is-visible' : ''}`.trim()}
+      aria-label={t('action.toTop')}
     >
-      <IconArrowUp size={24} stroke={2} />
+      <ArrowUp aria-hidden />
     </button>
   )
 }

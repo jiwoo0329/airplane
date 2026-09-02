@@ -1,186 +1,230 @@
-'use client';
-import { useState, useRef, useLayoutEffect, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
-import { Globe } from 'lucide-react';
+'use client'
 
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useLenis } from 'lenis/react'
+import gsap from 'gsap'
 
-gsap.registerPlugin(ScrollTrigger);
+import LangSwitch from '@/components/ui/LangSwitch'
+import ThemeToggle from '@/components/ui/ThemeToggle'
+import { useI18n } from '@/i18n/LocaleProvider'
+import { NAV_ITEMS, hasOverlayHero } from '@/lib/navigation'
 
 export default function Header () {
-    // states
-    const pathname = usePathname();
-    const [scrolled, setScrolled] = useState(false);
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    
-    // refs for mobile menu animation
-    const mobileMenuLinksRef = useRef<(HTMLLIElement | null)[]>([]);
-    const mobileLangRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname()
+  const lenis = useLenis()
+  const { t } = useI18n()
 
-    useEffect(()=>{
-        window.scrollTo(0, 0);
-    },[pathname])
+  const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
-    // Mobile menu animation
-    useEffect(() => {
-        if (isMenuOpen) {
-            // 메뉴가 열릴 때: 링크들을 순차적으로 나타나게 함
-            gsap.fromTo(
-                mobileMenuLinksRef.current,
-                {
-                    opacity: 0,
-                    y: 30,
-                },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.6,
-                    stagger: 0.1,
-                    ease: 'power3.out',
-                    delay: 0.2,
-                }
-            );
-            
-            // 언어 선택 버튼도 애니메이션
-            gsap.fromTo(
-                mobileLangRef.current,
-                {
-                    opacity: 0,
-                    y: 20,
-                },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.5,
-                    ease: 'power2.out',
-                    delay: 0.6,
-                }
-            );
-        } else {
-            // 메뉴가 닫힐 때: 빠르게 사라지게 함
-            gsap.to([...mobileMenuLinksRef.current, mobileLangRef.current], {
-                opacity: 0,
-                y: -20,
-                duration: 0.3,
-                ease: 'power2.in',
-            });
+  /** 어두운 히어로 위에 헤더를 투명하게 얹는 페이지인지 (렌더 시점에 확정) */
+  const overlay = hasOverlayHero(pathname)
+
+  const menuLinksRef = useRef<(HTMLLIElement | null)[]>([])
+  const menuFootRef = useRef<HTMLDivElement>(null)
+  const menuBtnRef = useRef<HTMLButtonElement>(null)
+
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
+
+  /* 라우트 변경 시 메뉴를 닫고 최상단으로 이동 */
+  useEffect(() => {
+    setMenuOpen(false)
+    setScrolled(false)
+    setHidden(false)
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  /* 본문 상단 여백 제어 — 투명 헤더가 아닌 페이지만 헤더 높이만큼 밀어냅니다. */
+  useEffect(() => {
+    document.body.dataset.headerMode = overlay ? 'overlay' : 'solid'
+  }, [overlay])
+
+  /* 스크롤 상태 — 배경 전환 + 아래로 스크롤 시 헤더 숨김 */
+  useEffect(() => {
+    let lastY = window.scrollY
+    let ticking = false
+
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY
+        setScrolled(y > 40)
+        // 메뉴가 열려 있을 때는 헤더를 항상 노출합니다.
+        setHidden(!menuOpen && y > 220 && y > lastY)
+        lastY = y
+        ticking = false
+      })
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [menuOpen])
+
+  /* 메뉴 열림 처리 — 스크롤 잠금 + 링크 순차 등장 + ESC 닫기 */
+  useEffect(() => {
+    const body = document.body
+
+    if (menuOpen) {
+      body.classList.add('is-locked')
+      lenis?.stop()
+
+      const items = menuLinksRef.current.filter(Boolean)
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          items,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            stagger: 0.07,
+            ease: 'power3.out',
+            delay: 0.18
+          }
+        )
+        gsap.fromTo(
+          menuFootRef.current,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', delay: 0.45 }
+        )
+      })
+
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          setMenuOpen(false)
+          menuBtnRef.current?.focus()
         }
-    }, [isMenuOpen]);
+      }
 
-    useEffect(() => {
-        const showNav = gsap
-            .from('#parallax__nav', {
-                yPercent: -200,
-                paused: true,
-                duration: 0.2,
-            })
-            .progress(1);
+      window.addEventListener('keydown', onKeyDown)
 
-        // 숨기기 제어
-        ScrollTrigger.create({
-            start: 'top top',
-            end: 99999,
-            onUpdate: self => {
-                self.direction === -1 ? showNav.play() : showNav.reverse();
-            },
-        });
+      return () => {
+        window.removeEventListener('keydown', onKeyDown)
+        ctx.revert()
+      }
+    }
 
-        // 배경색 제어
-        // ScrollTrigger.create({
-        //     start: '200px top', // 원하는 위치
-        //     onEnter: () => {
-        //         document
-        //             .getElementById('parallax__nav')
-        //             ?.classList.add('bg');
-        //     },
-        //     onLeaveBack: () => {
-        //         document
-        //             .getElementById('parallax__nav')
-        //             ?.classList.remove('bg');
-        //     },
-        // });
-          ScrollTrigger.create({
-            start: '200px top',
-            onEnter: () => setScrolled(true),
-            onLeaveBack: () => setScrolled(false)
-          })
-    }, [pathname]);
+    body.classList.remove('is-locked')
+    lenis?.start()
+  }, [menuOpen, lenis])
 
-    return (
-        <>
-            <nav
-                id='parallax__nav'
-                className={`${scrolled || isMenuOpen ? 'bg' : ''}`}
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+
+  const headerState = menuOpen
+    ? 'is-solid'
+    : scrolled
+      ? 'is-scrolled'
+      : overlay
+        ? 'is-top'
+        : 'is-solid'
+
+  return (
+    <>
+      <header
+        id='site_header'
+        className={`site_header ${headerState} ${hidden ? 'is-hidden' : ''}`.trim()}
+      >
+        <div className='header_inner container container--wide'>
+          <Link href='/' className='brand' aria-label={t('action.goHome')}>
+            <span className='brand_logo'>
+              {/* 배경 밝기에 따라 두 로고를 교차 노출합니다. */}
+              <img src='/disc/images/logo.png' alt='' className='logo_dark' aria-hidden />
+              <img src='/disc/images/logo_white.png' alt='' className='logo_light' aria-hidden />
+            </span>
+            <span className='sr-only'>INTERLINK AVIA</span>
+          </Link>
+
+          <nav className='gnb desktop_only' aria-label={t('nav.menu')}>
+            <ul>
+              {NAV_ITEMS.map(item => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`gnb_link ${isActive(item.href) ? 'is-active' : ''}`.trim()}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                  >
+                    {t(item.key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className='header_actions'>
+            <LangSwitch className='desktop_only' />
+            <ThemeToggle />
+
+            <Link href='/contact' className='btn btn--primary btn--sm header_cta desktop_only'>
+              <span className='btn_label'>{t('action.contact')}</span>
+            </Link>
+
+            <button
+              ref={menuBtnRef}
+              type='button'
+              className={`menu_btn ${menuOpen ? 'is-open' : ''}`.trim()}
+              aria-expanded={menuOpen}
+              aria-controls='mobile_menu'
+              aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              onClick={() => setMenuOpen(prev => !prev)}
             >
-                <div className='nav_inner'>
-                    <h1>
-                        <Link href='/' id='logo'>항공사</Link>
-                    </h1>
+              <span />
+              <span />
+              <span />
+            </button>
+          </div>
+        </div>
+      </header>
 
-                    {/* Desktop Menu */}
-                    <ul className='desktop_only'>
-                        <li>
-                            <Link href='/about-us'>ABOUT US</Link>
-                        </li>
-                        <li>
-                            <Link href='/services'>CHARTER SERVICES</Link>
-                        </li>
-                        <li>
-                            <Link href='/handling'>AIRCRAFT HANDLING</Link>
-                        </li>
-                        <li>
-                            <Link href='/contact'>CONTACT US</Link>
-                        </li>
-                    </ul>
+      <div
+        id='mobile_menu'
+        className={`mobile_menu ${menuOpen ? 'is-open' : ''}`.trim()}
+        aria-hidden={!menuOpen}
+      >
+        <nav className='mobile_menu_nav' aria-label={t('nav.menu')}>
+          <ul>
+            {NAV_ITEMS.map((item, i) => (
+              <li
+                key={item.href}
+                ref={el => {
+                  menuLinksRef.current[i] = el
+                }}
+              >
+                <Link
+                  href={item.href}
+                  className={`mobile_menu_link ${isActive(item.href) ? 'is-active' : ''}`.trim()}
+                  onClick={closeMenu}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  <span className='index-num'>{item.index}</span>
+                  <span>{t(item.key)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-                    <div className='lang desktop_only'>
-                        <Link href='/'>
-                            <Globe size={20}/>
-                            <span>KO</span>
-                        </Link>
-                    </div>
+        <div className='mobile_menu_foot' ref={menuFootRef}>
+          <div className='mobile_menu_utils'>
+            <LangSwitch />
+          </div>
 
-                    {/* Hamburger Button */}
-                    <div className={`menu_btn ${isMenuOpen ? 'active' : ''}`} onClick={() => {
-                        setIsMenuOpen(!isMenuOpen);
-                    }}>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
+          <div className='mobile_menu_contact'>
+            <a href='mailto:sel@interlinkair.com'>sel@interlinkair.com</a>
+            <span>{t('footer.fax')}. 02-335-6944</span>
+          </div>
 
-                {/* Mobile Menu Overlay */}
-                <div className={`mobile_menu ${isMenuOpen ? 'active' : ''}`}>
-                    <div className="mobile_menu_wrapper">
-                        <ul>
-                            <li ref={(el) => { mobileMenuLinksRef.current[0] = el; }}>
-                                <Link href='/about-us' onClick={() => setIsMenuOpen(false)}>ABOUT US</Link>
-                            </li>
-                            <li ref={(el) => { mobileMenuLinksRef.current[1] = el; }}>
-                                <Link href='/services' onClick={() => setIsMenuOpen(false)}>CHARTER SERVICES</Link>
-                            </li>
-                            <li ref={(el) => { mobileMenuLinksRef.current[2] = el; }}>
-                                <Link href='/handling' onClick={() => setIsMenuOpen(false)}>AIRCRAFT HANDLING</Link>
-                            </li>
-                            <li ref={(el) => { mobileMenuLinksRef.current[3] = el; }}>
-                                <Link href='/contact' onClick={() => setIsMenuOpen(false)}>CONTACT US</Link>
-                            </li>
-                        </ul>
-
-                        <div className='lang_mobile' ref={mobileLangRef}>
-                            <Link href='/' onClick={() => setIsMenuOpen(false)}>
-                               <Globe />
-                                <span>KO</span>
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-        </>
-    );
+          <Link href='/contact' className='btn btn--primary btn--block' onClick={closeMenu}>
+            <span className='btn_label'>{t('action.contactUs')}</span>
+          </Link>
+        </div>
+      </div>
+    </>
+  )
 }
