@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight, Building2, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Building2, Mail, MapPin, Phone } from 'lucide-react'
 
 import CtaBand from '@/components/ui/CtaBand'
 import GridLines from '@/components/ui/GridLines'
@@ -138,10 +138,22 @@ export default function Contact () {
             <p className='t-body reveal'>{t('contactPage.promise.lead')}</p>
           </div>
 
-          <ol className='num_cards num_cards--3'>
-            {steps.map(step => (
+          <ol className='num_cards num_cards--3 num_cards--steps'>
+            {steps.map((step, i) => (
               <li className='num_card accent_top reveal_item' key={step.index}>
-                <span className='num_card_index'>{step.index}</span>
+                <span className='num_card_index'>
+                  <span className='step_num'>
+                    <em>{step.index.slice(0, -1)}</em>
+                    {step.index.slice(-1)}
+                  </span>
+                  <span className='step_rule' aria-hidden />
+                  {i < steps.length - 1 && (
+                    <span className='step_arrow' aria-hidden>
+                      <ArrowRight />
+                    </span>
+                  )}
+                </span>
+
                 <h3 className='num_card_title'>{step.title}</h3>
                 <p className='num_card_desc'>{step.desc}</p>
               </li>

@@ -461,3 +461,69 @@
 
 /* 다크 반전 섹션의 단계 카드 — 번호를 브랜드 그린으로 */
 .promise .num_card_index { border-color: var(--line); }
+
+/* --------------------------------------------------------------------------
+   Step index — 순서가 있는 카드(문의 처리 흐름)의 번호 표기
+   상자형 배지 대신 큰 숫자 + 이어지는 선으로 흐름을 드러냅니다.
+   -------------------------------------------------------------------------- */
+
+.num_cards--steps .num_card { padding-top: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+
+.num_cards--steps .num_card_index {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.step_num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.55rem + 1.5vw, 2.875rem);
+  font-weight: var(--fw-black);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+/* 앞자리 0 은 한 단계 흐리게 두어 숫자가 먼저 읽히도록 합니다 */
+.step_num em {
+  font-style: normal;
+  color: var(--fg-faint);
+  opacity: 0.55;
+}
+
+.step_rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.step_arrow {
+  display: inline-flex;
+  flex: none;
+  color: var(--fg-faint);
+  transition: color var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+
+.step_arrow svg { width: 16px; height: 16px; }
+
+.num_cards--steps .num_card:hover .step_rule { background: var(--accent); }
+
+.num_cards--steps .num_card:hover .step_arrow {
+  color: var(--accent-ink);
+  transform: translateX(3px);
+}
+
+/* 마지막 카드에는 화살표가 없으므로 선이 끝까지 이어집니다 */
+@media (max-width: 768px) {
+  .step_arrow { display: none; }
+}
