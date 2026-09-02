@@ -1,0 +1,289 @@
+/* ==========================================================================
+   INTERLINK AVIA — Decor
+   지면에 구조와 밀도를 더하는 장식 레이어.
+   모두 콘텐츠 뒤에 깔리며, 읽는 데 방해가 되지 않을 농도만 사용합니다.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Grid lines — 섹션 배경의 세로 헤어라인
+   -------------------------------------------------------------------------- */
+
+.grid_lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.grid_lines_inner {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.grid_lines_inner span {
+  width: 1px;
+  background: var(--line-soft);
+}
+
+/* 첫 · 마지막 선은 더 옅게 두어 컨테이너 경계가 튀지 않게 합니다 */
+.grid_lines_inner span:first-child,
+.grid_lines_inner span:last-child { opacity: 0.6; }
+
+/* 그리드를 쓰는 섹션은 콘텐츠를 한 단 위로 올립니다 */
+.has_grid > .container { position: relative; z-index: 1; }
+
+@media (max-width: 768px) {
+  .grid_lines { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Media frame — 이미지 모서리 브래킷
+   항공 도면의 지시선을 참고한 표식입니다.
+   -------------------------------------------------------------------------- */
+
+/* 이미지 컨테이너는 대부분 overflow: hidden 이므로 브래킷을 안쪽에 둡니다.
+   호스트 요소(.feature_media / .services_visual)가 이미 positioned 이므로
+   여기서 position 을 다시 지정하지 않습니다 — sticky 가 풀립니다. */
+
+.media_frame::before,
+.media_frame::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
+  height: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
+  border: 1px solid var(--accent);
+  pointer-events: none;
+  transition: inset var(--dur-slow) var(--ease-out),
+              opacity var(--dur-base) var(--ease-out);
+}
+
+.media_frame::before {
+  top: 14px;
+  left: 14px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.media_frame::after {
+  right: 14px;
+  bottom: 14px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.media_frame:hover::before { top: 10px; left: 10px; }
+.media_frame:hover::after { right: 10px; bottom: 10px; }
+
+/* --------------------------------------------------------------------------
+   Ghost index — 텍스트 블록 뒤에 깔리는 대형 숫자
+   -------------------------------------------------------------------------- */
+
+.ghost_index { position: relative; isolation: isolate; }
+
+.ghost_index::before {
+  content: attr(data-index);
+  position: absolute;
+  top: -0.42em;
+  right: 0;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 3rem + 6vw, 9rem);
+  font-weight: var(--fw-black);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--line-soft);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .ghost_index::before { font-size: clamp(3.5rem, 2.5rem + 5vw, 5rem); }
+}
+
+/* --------------------------------------------------------------------------
+   Section head rule — 제목 아래 브랜드 라인
+   -------------------------------------------------------------------------- */
+
+.section_head:not(.section_head--split)::after {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 2px;
+  margin-top: var(--sp-2);
+  background: var(--accent);
+}
+
+.section_head--center::after { margin-inline: auto; }
+
+/* --------------------------------------------------------------------------
+   Ring motif — 관제 레이더를 연상시키는 동심원
+   -------------------------------------------------------------------------- */
+
+.ring_motif {
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring_motif::before,
+.ring_motif::after {
+  content: '';
+  position: absolute;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+}
+
+.ring_motif::before { inset: 14%; }
+.ring_motif::after { inset: 30%; border-style: dashed; }
+
+@media (max-width: 900px) {
+  .ring_motif { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Marquee — 취급 업무 키워드 띠
+   -------------------------------------------------------------------------- */
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--sp-5);
+  border-block: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+.marquee_track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 42s linear infinite;
+}
+
+.marquee_group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.marquee_group li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-inline: var(--sp-5);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--fg-muted);
+}
+
+/* 항목 사이 마름모 구분자 */
+.marquee_mark {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+@keyframes marqueeSlide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* 양끝을 배경색으로 흐리게 처리해 잘린 느낌을 없앱니다 */
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(3rem, 6vw, 8rem);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-subtle), transparent);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-subtle), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee_track { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Hero meta — 히어로 하단 기술 표기
+   -------------------------------------------------------------------------- */
+
+.hero_meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.hero_coords {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 768px) {
+  .hero_meta { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Card accent — 상단 브랜드 라인 (호버 시 확장)
+   -------------------------------------------------------------------------- */
+
+.accent_top {
+  position: relative;
+  overflow: hidden;
+}
+
+.accent_top::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale var(--dur-slow) var(--ease-out);
+}
+
+.accent_top:hover::before { scale: 1 1; }
+
+/* --------------------------------------------------------------------------
+   Ring motif — 어두운 면 위에서 쓰는 변형
+   -------------------------------------------------------------------------- */
+
+.ring_motif--light { border-color: rgba(255, 255, 255, 0.16); }
+
+.ring_motif--light::before,
+.ring_motif--light::after { border-color: rgba(255, 255, 255, 0.11); }
+
+/* CTA 밴드 좌측에 걸치는 동심원 */
+.cta_band_rings {
+  z-index: -1;
+  top: 50%;
+  left: -10%;
+  width: min(36rem, 44%);
+  transform: translateY(-50%);
+}

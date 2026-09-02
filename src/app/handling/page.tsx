@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Check } from 'lucide-react'
 
 import CtaBand from '@/components/ui/CtaBand'
+import Marquee from '@/components/ui/Marquee'
 import PageHero from '@/components/ui/PageHero'
 import { useI18n } from '@/i18n/LocaleProvider'
 
@@ -39,7 +40,7 @@ export default function Handling () {
           <div className='feature_list'>
             {sections.map(section => (
               <article className='feature_row reveal_item' key={section.index}>
-                <div className='feature_media'>
+                <div className='feature_media media_frame'>
                   <Image
                     src={section.image}
                     alt=''
@@ -49,7 +50,7 @@ export default function Handling () {
                   />
                 </div>
 
-                <div className='feature_text'>
+                <div className='feature_text ghost_index' data-index={section.index}>
                   <span className='index-num'>{section.index}</span>
                   <h3 className='feature_title'>{section.title}</h3>
                   <p className='feature_sub'>{section.titleSub}</p>
@@ -71,6 +72,8 @@ export default function Handling () {
           </div>
         </div>
       </section>
+
+      <Marquee />
 
       <CtaBand image='/disc/images/bg_fuel-services.jpg' />
     </div>

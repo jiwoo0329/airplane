@@ -77,6 +77,19 @@ const ko = {
     cancel: '취소'
   },
 
+  marquee: {
+    items: [
+      '전세 운항',
+      '지상조업',
+      '영공 통과 허가',
+      '착륙 허가',
+      '외교적 클리어런스',
+      '공항 슬롯',
+      '급유',
+      '24시간 운영'
+    ]
+  },
+
   home: {
     hero: {
       eyebrow: 'Global Aviation Partner',
@@ -427,6 +440,19 @@ const en = {
     notice: 'Notice',
     confirm: 'OK',
     cancel: 'Cancel'
+  },
+
+  marquee: {
+    items: [
+      'Charter Services',
+      'Ground Handling',
+      'Overflying Permits',
+      'Landing Permits',
+      'Diplomatic Clearances',
+      'Airport Slots',
+      'Fuel Services',
+      '24/7 Operations'
+    ]
   },
 
   home: {

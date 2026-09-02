@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { Check } from 'lucide-react'
 
 import CtaBand from '@/components/ui/CtaBand'
+import GridLines from '@/components/ui/GridLines'
+import Marquee from '@/components/ui/Marquee'
 import PageHero from '@/components/ui/PageHero'
 import { useI18n } from '@/i18n/LocaleProvider'
 
@@ -52,7 +54,7 @@ export default function Services () {
           <div className='feature_list'>
             {blocks.map(block => (
               <article className='feature_row reveal_item' key={block.index}>
-                <div className='feature_media'>
+                <div className='feature_media media_frame'>
                   <Image
                     src={block.image}
                     alt=''
@@ -62,7 +64,7 @@ export default function Services () {
                   />
                 </div>
 
-                <div className='feature_text'>
+                <div className='feature_text ghost_index' data-index={block.index}>
                   <span className='index-num'>{block.index}</span>
                   <h3 className='feature_title'>{block.title}</h3>
                   <p className='feature_sub'>{block.titleSub}</p>
@@ -75,7 +77,11 @@ export default function Services () {
       </section>
 
       {/* 취급 화물 */}
-      <section className='section cargo'>
+      <Marquee />
+
+      <section className='section cargo has_grid'>
+        <GridLines columns={3} />
+
         <div className='container'>
           <div className='section_head'>
             <p className='eyebrow reveal'>{t('servicesPage.cargo.eyebrow')}</p>

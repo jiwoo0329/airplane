@@ -1,6 +1,7 @@
 'use client'
 
 import CtaBand from '@/components/ui/CtaBand'
+import GridLines from '@/components/ui/GridLines'
 import PageHero from '@/components/ui/PageHero'
 import { useI18n } from '@/i18n/LocaleProvider'
 
@@ -30,7 +31,9 @@ export default function AboutUs () {
       </section>
 
       {/* 세 가지 축 */}
-      <section className='section section--subtle pillars'>
+      <section className='section section--subtle pillars has_grid'>
+        <GridLines columns={3} />
+
         <div className='container'>
           <div className='section_head'>
             <p className='eyebrow reveal'>{t('about.pillars.eyebrow')}</p>
@@ -39,7 +42,11 @@ export default function AboutUs () {
 
           <ol className='pillar_list'>
             {pillars.map(item => (
-              <li className='pillar_item reveal_item' key={item.index}>
+              <li
+                className='pillar_item reveal_item ghost_index'
+                data-index={item.index}
+                key={item.index}
+              >
                 <span className='index-num pillar_index'>{item.index}</span>
 
                 <div className='pillar_titles'>

@@ -2,6 +2,7 @@
 
 import { Building2, Mail, MapPin, Phone } from 'lucide-react'
 
+import GridLines from '@/components/ui/GridLines'
 import PageHero from '@/components/ui/PageHero'
 import { useI18n } from '@/i18n/LocaleProvider'
 
@@ -61,7 +62,7 @@ export default function Contact () {
                 const Icon = ICONS[i] ?? MapPin
 
                 return (
-                  <li className='contact_card reveal_item' key={item.label}>
+                  <li className='contact_card accent_top reveal_item' key={item.label}>
                     <span className='contact_icon' aria-hidden>
                       <Icon />
                     </span>
@@ -85,7 +86,9 @@ export default function Contact () {
       </section>
 
       {/* 오시는 길 */}
-      <section className='section section--subtle contact_map'>
+      <section className='section section--subtle contact_map has_grid'>
+        <GridLines columns={4} />
+
         <div className='container'>
           <div className='section_head section_head--split'>
             <div className='section_head_text'>

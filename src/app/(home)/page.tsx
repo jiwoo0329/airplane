@@ -9,6 +9,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
 import CtaBand from '@/components/ui/CtaBand'
+import GridLines from '@/components/ui/GridLines'
+import Marquee from '@/components/ui/Marquee'
 import { useI18n } from '@/i18n/LocaleProvider'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -171,12 +173,17 @@ export default function Home () {
             <span className='hero_scroll_track' aria-hidden />
             {t('home.hero.scroll')}
           </span>
-          <span className='hero_brandline'>{t('brand.tagline')}</span>
+          <span className='hero_meta'>
+            <span className='hero_brandline'>{t('brand.tagline')}</span>
+            <span className='hero_coords'>SEOUL, KR · 37.5665° N 126.9780° E</span>
+          </span>
         </div>
       </section>
 
       {/* ========================= STATEMENT ========================== */}
-      <section className='section statement' id='statement'>
+      <section className='section statement has_grid' id='statement'>
+        <GridLines columns={4} />
+
         <div className='container'>
           <p className='eyebrow reveal'>{t('home.statement.eyebrow')}</p>
 
@@ -209,6 +216,8 @@ export default function Home () {
         </div>
       </section>
 
+      <Marquee />
+
       {/* ========================== SERVICES ========================== */}
       <section className='section services inverse' id='services'>
         <div className='container container--wide'>
@@ -221,7 +230,7 @@ export default function Home () {
           </div>
 
           <div className='services_layout'>
-            <div className='services_visual' aria-hidden>
+            <div className='services_visual media_frame' aria-hidden>
               {services.map((service, i) => (
                 <div
                   className={`services_visual_item ${activeService === i ? 'is-active' : ''}`.trim()}
@@ -283,7 +292,9 @@ export default function Home () {
       </section>
 
       {/* ========================== STRENGTH ========================== */}
-      <section className='section strength' id='strength'>
+      <section className='section strength has_grid' id='strength'>
+        <GridLines columns={3} />
+
         <div className='container'>
           <div className='section_head'>
             <p className='eyebrow reveal'>{t('home.strength.eyebrow')}</p>

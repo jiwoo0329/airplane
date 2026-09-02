@@ -23,6 +23,8 @@ export default function CtaBand ({
         <span className='cta_band_scrim' aria-hidden />
       </div>
 
+      <span className='ring_motif ring_motif--light cta_band_rings' aria-hidden />
+
       <div className='container cta_band_inner'>
         <p className='eyebrow reveal'>{t('home.cta.eyebrow')}</p>
         <h2 className='t-h1 reveal'>{t('home.cta.title')}</h2>
