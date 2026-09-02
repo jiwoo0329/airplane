@@ -6,7 +6,6 @@ import { Check } from 'lucide-react'
 import CtaBand from '@/components/ui/CtaBand'
 import GridLines from '@/components/ui/GridLines'
 import ImageDivider from '@/components/ui/ImageDivider'
-import Marquee from '@/components/ui/Marquee'
 import PageHero from '@/components/ui/PageHero'
 import QuoteBand from '@/components/ui/QuoteBand'
 import StatBand from '@/components/ui/StatBand'
@@ -113,8 +112,6 @@ export default function Handling () {
         left={t('handlingPage.hero.eyebrow')}
         right={t('brand.name')}
       />
-
-      <Marquee />
 
       <CtaBand image='/disc/images/services_bg02.jpg' />
     </div>

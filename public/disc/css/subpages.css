@@ -245,91 +245,140 @@
 }
 
 /* --------------------------------------------------------------------------
-   Contact
+   Contact — 지구본을 가운데 둔 다크 스테이지
    -------------------------------------------------------------------------- */
 
-.contact_layout {
+.globe_stage {
+  position: relative;
+  padding-block: clamp(4.5rem, 3.2rem + 5vw, 8rem);
+  background: var(--n-950);
+  color: #ffffff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.globe_stage .eyebrow { color: var(--brand-300); }
+.globe_stage h2 { color: #ffffff; }
+
+.globe_stage_lead {
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.globe_stage_rings {
+  z-index: -1;
+  left: 50%;
+  top: 52%;
+  width: min(54rem, 82%);
+  transform: translate(-50%, -50%);
+}
+
+.globe_stage_grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(2rem, 1.2rem + 3.2vw, 4.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 0.4rem + 3.2vw, 4rem);
   align-items: center;
 }
 
-.contact_grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 0.6rem + 1.6vw, 1.75rem);
+/* 좌 · 우 연락처 블록 */
+.globe_info {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 1.1rem + 2.2vw, 3rem);
 }
 
-.contact_card {
+.globe_info--right { align-items: flex-end; text-align: right; }
+
+.globe_info_item {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
-  padding: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  transition: border-color var(--dur-base) var(--ease-out);
+  max-width: 320px;
+  padding-left: var(--sp-5);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.contact_card:hover { border-color: var(--accent); }
+.globe_info--right .globe_info_item {
+  align-items: flex-end;
+  padding-left: 0;
+  padding-right: var(--sp-5);
+  border-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
 
-.contact_icon {
+.globe_info_head {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.globe_info--right .globe_info_head { flex-direction: row-reverse; }
+
+.globe_info_icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: var(--sp-2);
-  border-radius: var(--r-md);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: var(--r-sm);
+  background: rgba(130, 174, 64, 0.16);
+  color: var(--brand-300);
 }
 
-.contact_icon svg { width: 20px; height: 20px; }
+.globe_info_icon svg { width: 15px; height: 15px; }
 
-.contact_label {
+.globe_info_label {
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fg-faint);
+  color: var(--brand-300);
 }
 
-.contact_title {
+.globe_info_title {
   font-size: var(--fs-h4);
   line-height: 1.3;
-  color: var(--fg);
+  color: #ffffff;
 }
 
-.contact_lines {
+.globe_info_lines {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-1);
-  margin-top: var(--sp-1);
+  gap: 2px;
   font-size: var(--fs-sm);
   line-height: 1.65;
-  color: var(--fg-muted);
+  color: rgba(255, 255, 255, 0.68);
 }
 
-.contact_lines a { color: var(--accent-ink); font-weight: var(--fw-medium); }
-.contact_lines a:hover { text-decoration: underline; }
+.globe_info_lines a { color: var(--brand-300); }
+.globe_info_lines a:hover { text-decoration: underline; }
 
 /* 지구본 */
-.contact_visual {
+.globe_stage_visual {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: var(--sp-4);
+}
+
+.globe_glow {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 96%;
   aspect-ratio: 1;
-  border-radius: var(--r-lg);
-  background: radial-gradient(circle at 50% 50%, rgba(130, 174, 64, 0.16) 0%, transparent 62%);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(130, 174, 64, 0.22) 0%, transparent 62%);
+  pointer-events: none;
 }
 
 .contact_globe {
   width: 100%;
-  max-width: 460px;
+  max-width: 520px;
   aspect-ratio: 1;
+  touch-action: pan-y;
 }
 
 .contact_globe canvas {
@@ -337,13 +386,84 @@
   height: 100% !important;
 }
 
-@media (max-width: 900px) {
-  .contact_layout { grid-template-columns: minmax(0, 1fr); }
-  .contact_visual { order: -1; max-width: 420px; margin-inline: auto; }
+.globe_marker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.globe_marker_dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-300);
+  box-shadow: 0 0 0 4px rgba(168, 207, 107, 0.2);
+}
+
+.globe_hint {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.globe_stage_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-top: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+}
+
+/* 어두운 면에서는 밝은 브랜드 그린이 또렷합니다 */
+.globe_stage_actions .btn--primary {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+  color: #0d1206;
+}
+
+.globe_stage_actions .btn--primary:hover,
+.globe_stage_actions .btn--primary:focus-visible {
+  background: var(--brand-300);
+  border-color: var(--brand-300);
+}
+
+.globe_stage_btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.globe_stage_btn:hover,
+.globe_stage_btn:focus-visible {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--n-950);
+}
+
+@media (max-width: 1024px) {
+  .globe_stage_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .globe_stage_visual { grid-column: 1 / -1; order: -1; }
+
+  .globe_info--right { align-items: flex-start; text-align: left; }
+
+  .globe_info--right .globe_info_item {
+    align-items: flex-start;
+    padding-left: var(--sp-5);
+    padding-right: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-right: 0;
+  }
+
+  .globe_info--right .globe_info_head { flex-direction: row; }
 }
 
 @media (max-width: 560px) {
-  .contact_grid { grid-template-columns: minmax(0, 1fr); }
+  .globe_stage_grid { grid-template-columns: minmax(0, 1fr); }
+  .globe_info_item { max-width: none; }
 }
 
 /* 지도 */

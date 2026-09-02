@@ -6,7 +6,6 @@ import { Check } from 'lucide-react'
 import CtaBand from '@/components/ui/CtaBand'
 import GridLines from '@/components/ui/GridLines'
 import ImageDivider from '@/components/ui/ImageDivider'
-import Marquee from '@/components/ui/Marquee'
 import PageHero from '@/components/ui/PageHero'
 import QuoteBand from '@/components/ui/QuoteBand'
 import { useI18n } from '@/i18n/LocaleProvider'
@@ -154,8 +153,6 @@ export default function Services () {
           </ul>
         </div>
       </section>
-
-      <Marquee />
 
       <CtaBand image='/disc/images/bg_window.jpg' />
     </div>

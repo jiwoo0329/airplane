@@ -77,19 +77,6 @@ const ko = {
     cancel: '취소'
   },
 
-  marquee: {
-    items: [
-      '전세 운항',
-      '지상조업',
-      '영공 통과 허가',
-      '착륙 허가',
-      '외교적 클리어런스',
-      '공항 슬롯',
-      '급유',
-      '24시간 운영'
-    ]
-  },
-
   home: {
     hero: {
       eyebrow: 'Global Aviation Partner',
@@ -403,6 +390,9 @@ const ko = {
     info: {
       eyebrow: 'Get in touch',
       title: '연락처',
+      lead: '서울 본사와 24시간 운영 센터가 문의를 받습니다.',
+      hint: '드래그해서 돌려보세요',
+      marker: '서울 · 37.5665° N 126.9780° E',
       items: [
         {
           label: 'Headquarters',
@@ -505,19 +495,6 @@ const en = {
     notice: 'Notice',
     confirm: 'OK',
     cancel: 'Cancel'
-  },
-
-  marquee: {
-    items: [
-      'Charter Services',
-      'Ground Handling',
-      'Overflying Permits',
-      'Landing Permits',
-      'Diplomatic Clearances',
-      'Airport Slots',
-      'Fuel Services',
-      '24/7 Operations'
-    ]
   },
 
   home: {
@@ -843,6 +820,9 @@ const en = {
     info: {
       eyebrow: 'Get in touch',
       title: 'Contact details',
+      lead: 'Our Seoul headquarters and 24/7 operations centre take your request.',
+      hint: 'Drag to rotate',
+      marker: 'Seoul · 37.5665° N 126.9780° E',
       items: [
         {
           label: 'Headquarters',

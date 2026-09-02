@@ -1,11 +1,11 @@
 'use client'
 
-import { Building2, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Building2, Mail, MapPin, Phone } from 'lucide-react'
+import Link from 'next/link'
 
 import CtaBand from '@/components/ui/CtaBand'
 import GridLines from '@/components/ui/GridLines'
 import PageHero from '@/components/ui/PageHero'
-import QuoteBand from '@/components/ui/QuoteBand'
 import { useI18n } from '@/i18n/LocaleProvider'
 
 import Globe from './_components/Globe'
@@ -19,15 +19,15 @@ type InfoItem = {
 type Step = { index: string; title: string; desc: string }
 
 const ICONS = [MapPin, Phone, Mail, Building2]
+const EMAIL = 'sel@interlinkair.com'
 
 const MAP_SRC =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3162.6041904155054!2d126.84339195248286!3d37.56438815238867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357c9d051dfb5035%3A0x8cc5cac4f842631e!2z642w7Iuc7JWZ7ZSM66CJ7IqkIOyngOyLneyCsOyXheyEvO2EsA!5e0!3m2!1sko!2skr!4v1768971885375!5m2!1sko!2skr'
 
 /** 링크로 만들 수 있는 값은 링크로 내보냅니다. */
 function renderLine (line: string) {
-  if (line.includes('@')) {
-    return <a href={`mailto:${line}`}>{line}</a>
-  }
+  if (line.includes('@')) return <a href={`mailto:${line}`}>{line}</a>
+
   if (line.startsWith('Tel.')) {
     const number = line.replace('Tel.', '').trim()
     return (
@@ -36,7 +36,29 @@ function renderLine (line: string) {
       </>
     )
   }
+
   return line
+}
+
+function InfoItemBlock ({ item, Icon }: { item: InfoItem; Icon: typeof MapPin }) {
+  return (
+    <li className='globe_info_item reveal_item'>
+      <span className='globe_info_head'>
+        <span className='globe_info_icon' aria-hidden>
+          <Icon />
+        </span>
+        <span className='globe_info_label'>{item.label}</span>
+      </span>
+
+      <h3 className='globe_info_title'>{item.title}</h3>
+
+      <div className='globe_info_lines'>
+        {item.lines.map(line => (
+          <p key={line}>{renderLine(line)}</p>
+        ))}
+      </div>
+    </li>
+  )
 }
 
 export default function Contact () {
@@ -44,6 +66,9 @@ export default function Contact () {
 
   const items = tList<InfoItem>('contactPage.info.items')
   const steps = tList<Step>('contactPage.promise.items')
+
+  const left = items.slice(0, 2)
+  const right = items.slice(2, 4)
 
   return (
     <div className='sub_page contact_page'>
@@ -53,47 +78,60 @@ export default function Contact () {
         crumbKey='nav.contact'
       />
 
-      {/* 연락처 + 지구본 */}
-      <section className='section contact_info has_grid'>
-        <GridLines columns={4} />
+      {/* 지구본을 가운데 두고 연락처를 둘러 배치 */}
+      <section className='globe_stage'>
+        <span className='ring_motif ring_motif--light globe_stage_rings' aria-hidden />
 
-        <div className='container'>
-          <div className='section_head'>
+        <div className='container container--wide'>
+          <div className='section_head section_head--center'>
             <p className='eyebrow reveal'>{t('contactPage.info.eyebrow')}</p>
             <h2 className='t-h2 reveal'>{t('contactPage.info.title')}</h2>
+            <p className='t-lead globe_stage_lead reveal'>{t('contactPage.info.lead')}</p>
           </div>
 
-          <div className='contact_layout'>
-            <ul className='contact_grid'>
-              {items.map((item, i) => {
-                const Icon = ICONS[i] ?? MapPin
-
-                return (
-                  <li className='contact_card accent_top reveal_item' key={item.label}>
-                    <span className='contact_icon' aria-hidden>
-                      <Icon />
-                    </span>
-                    <span className='contact_label'>{item.label}</span>
-                    <h3 className='contact_title'>{item.title}</h3>
-                    <div className='contact_lines'>
-                      {item.lines.map(line => (
-                        <p key={line}>{renderLine(line)}</p>
-                      ))}
-                    </div>
-                  </li>
-                )
-              })}
+          <div className='globe_stage_grid'>
+            <ul className='globe_info globe_info--left'>
+              {left.map((item, i) => (
+                <InfoItemBlock item={item} Icon={ICONS[i]} key={item.label} />
+              ))}
             </ul>
 
-            <div className='contact_visual reveal' aria-hidden>
+            <div className='globe_stage_visual'>
+              <span className='globe_glow' aria-hidden />
               <Globe className='contact_globe' />
+
+              <span className='globe_marker'>
+                <span className='globe_marker_dot' aria-hidden />
+                {t('contactPage.info.marker')}
+              </span>
+
+              <span className='globe_hint'>{t('contactPage.info.hint')}</span>
             </div>
+
+            <ul className='globe_info globe_info--right'>
+              {right.map((item, i) => (
+                <InfoItemBlock item={item} Icon={ICONS[i + 2]} key={item.label} />
+              ))}
+            </ul>
+          </div>
+
+          <div className='globe_stage_actions reveal'>
+            <a href={`mailto:${EMAIL}`} className='btn btn--primary'>
+              <Mail aria-hidden />
+              <span className='btn_label'>{EMAIL}</span>
+            </a>
+            <a href='tel:+82233 56944' className='btn btn--outline globe_stage_btn'>
+              <Phone aria-hidden />
+              <span className='btn_label'>+82 2 335 6944</span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 문의 처리 흐름 — 다크 반전 */}
-      <section className='section promise inverse'>
+      {/* 문의 처리 흐름 */}
+      <section className='section promise has_grid'>
+        <GridLines columns={3} />
+
         <div className='container'>
           <div className='section_head section_head--split'>
             <div className='section_head_text'>
@@ -103,7 +141,7 @@ export default function Contact () {
             <p className='t-body reveal'>{t('contactPage.promise.lead')}</p>
           </div>
 
-          <ol className='num_cards num_cards--3 step_list'>
+          <ol className='num_cards num_cards--3'>
             {steps.map(step => (
               <li className='num_card accent_top reveal_item' key={step.index}>
                 <span className='num_card_index'>{step.index}</span>
@@ -116,16 +154,18 @@ export default function Contact () {
       </section>
 
       {/* 오시는 길 */}
-      <section className='section section--subtle contact_map has_grid'>
-        <GridLines columns={4} />
-
+      <section className='section section--subtle contact_map'>
         <div className='container'>
           <div className='section_head section_head--split'>
             <div className='section_head_text'>
               <p className='eyebrow reveal'>{t('contactPage.map.eyebrow')}</p>
               <h2 className='t-h2 reveal'>{t('contactPage.map.title')}</h2>
             </div>
-            <p className='t-body reveal'>{t('contactPage.map.lead')}</p>
+
+            <Link href='/about-us' className='link_arrow reveal'>
+              {t('nav.about')}
+              <ArrowRight aria-hidden />
+            </Link>
           </div>
 
           <div className='map_wrap reveal'>
@@ -141,17 +181,11 @@ export default function Contact () {
 
             <div className='map_card'>
               <span className='overlap_card_value'>{t('contactPage.info.items.0.label')}</span>
-              <span className='overlap_card_label'>
-                {t('contactPage.info.items.0.lines.0')}
-                <br />
-                {t('contactPage.info.items.0.lines.1')}
-              </span>
+              <span className='overlap_card_label'>{t('contactPage.map.lead')}</span>
             </div>
           </div>
         </div>
       </section>
-
-      <QuoteBand base='handlingPage.quote' />
 
       <CtaBand image='/disc/images/bg_city.jpg' />
     </div>

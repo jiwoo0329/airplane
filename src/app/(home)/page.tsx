@@ -10,7 +10,6 @@ import { useGSAP } from '@gsap/react'
 
 import CtaBand from '@/components/ui/CtaBand'
 import GridLines from '@/components/ui/GridLines'
-import Marquee from '@/components/ui/Marquee'
 import { useI18n } from '@/i18n/LocaleProvider'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -215,8 +214,6 @@ export default function Home () {
           </dl>
         </div>
       </section>
-
-      <Marquee />
 
       {/* ========================== SERVICES ========================== */}
       <section className='section services inverse' id='services'>
