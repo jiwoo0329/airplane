@@ -17,7 +17,7 @@ export const NAV_ITEMS = [
  * 렌더 시점에 결정되므로 첫 페인트에서 헤더 색이 튀지 않습니다.
  * 새 페이지에 히어로를 붙이면 이 배열에도 함께 추가해야 합니다.
  */
-export const OVERLAY_HERO_ROUTES: readonly string[] = []
+export const OVERLAY_HERO_ROUTES: readonly string[] = ['/']
 
 export function hasOverlayHero (pathname: string) {
   return OVERLAY_HERO_ROUTES.includes(pathname)

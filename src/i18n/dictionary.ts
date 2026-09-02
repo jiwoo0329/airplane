@@ -75,6 +75,112 @@ const ko = {
     notice: '알림',
     confirm: '확인',
     cancel: '취소'
+  },
+
+  home: {
+    hero: {
+      eyebrow: 'Global Aviation Partner',
+      titleTop: '세계 어디든,',
+      titleBottom: '안전하게 연결합니다',
+      lead: '전세 운항부터 지상조업, 운항 허가, 급유까지 —\n인터링크 아비아가 하나의 창구에서 처리합니다.',
+      primary: '서비스 문의',
+      secondary: '회사 소개',
+      scroll: 'Scroll'
+    },
+
+    statement: {
+      eyebrow: 'Who we are',
+      lead: '항공 지원을 넘어, 세계를 잇는 다리가 됩니다.',
+      body:
+        '인터링크 아비아는 한국 전역에서 전세 운항 판매와 지상조업, 운항 지원을 수행합니다. 서울 본사와 24시간 운영 센터를 중심으로, 부정기·프라이빗·전세 운항의 모든 절차를 하나의 창구에서 조율합니다.'
+    },
+
+    facts: [
+      { value: 'Seoul', label: '본사 및 24시간 운영 센터' },
+      { value: '2000', label: '화물 운송 사업 시작' },
+      { value: 'Korea', label: '전국 공항 지상조업 대응' },
+      { value: 'GSA', label: '러시아 항공사 여객·화물 총판' }
+    ],
+
+    services: {
+      eyebrow: 'Services',
+      title: '운항의 처음부터 끝까지',
+      lead: '항공기와 화물, 승무원이 필요로 하는 절차를 나누지 않고 한 팀이 맡습니다.',
+      items: [
+        {
+          index: '01',
+          title: 'Charter Services',
+          titleKo: '전세 운항',
+          desc:
+            '긴급 화물, 대형·비규격 화물처럼 정기편으로 해결하기 어려운 운송을 전세기로 처리합니다. 정기편 시간표에 없는 공항까지 운송할 수 있습니다.',
+          href: '/services',
+          image: '/disc/images/services_bg01.jpg'
+        },
+        {
+          index: '02',
+          title: 'Ground Handling',
+          titleKo: '지상조업',
+          desc:
+            '계획 수립부터 이륙과 착륙, 그 이후까지 여정의 모든 요소를 단일 창구로 조율합니다. 매 편성에 동일한 기준의 서비스를 적용합니다.',
+          href: '/handling',
+          image: '/disc/images/bg_ground-handling.jpg'
+        },
+        {
+          index: '03',
+          title: 'Permits',
+          titleKo: '운항 허가',
+          desc:
+            '영공 통과 및 착륙 허가, 외교적 클리어런스, 공항 슬롯을 국가별 요건에 맞춰 처리합니다. 담당 기관과의 소통 경로를 확보해 두고 있습니다.',
+          href: '/handling',
+          image: '/disc/images/bg_window.jpg'
+        },
+        {
+          index: '04',
+          title: 'Fuel Services',
+          titleKo: '급유',
+          desc:
+            '프라이빗 제트부터 여객기, 화물기까지 기종을 가리지 않고 급유를 지원합니다. 국내 공급사와의 관계를 바탕으로 조건을 협의합니다.',
+          href: '/handling',
+          image: '/disc/images/bg_fuel-services.jpg'
+        }
+      ]
+    },
+
+    strength: {
+      eyebrow: 'Why Interlink Avia',
+      title: '기준을 낮추지 않는 이유',
+      items: [
+        {
+          index: '01',
+          title: 'Technology',
+          titleKo: '운항 지원 역량',
+          desc:
+            '서울 본사와 24시간 운영 센터를 중심으로 한국 전역의 지상 지원 인력을 연결합니다. 부정기·프라이빗·전세 운항 전반을 다룹니다.'
+        },
+        {
+          index: '02',
+          title: 'GSA Service',
+          titleKo: '총판 서비스',
+          desc:
+            'Yakutia Air, Ministry for Emergency Situations of Russia, Atlant-Soyuz Air 등 러시아 항공사의 한국 내 여객·화물 총판(GSA) 업무를 수행합니다.'
+        },
+        {
+          index: '03',
+          title: 'Customer Service',
+          titleKo: '응대 기준',
+          desc:
+            '모든 항공편과 승무원에게 동일한 기준의 서비스를 적용합니다. 공항 운영·안전·품질 기준에 맞춰 교육받은 인력이 대응합니다.'
+        }
+      ]
+    },
+
+    cta: {
+      eyebrow: 'Contact',
+      title: '운항 계획이 있으신가요?',
+      lead: '노선과 일정, 화물 정보를 알려주시면 가능한 방법을 정리해 회신드립니다.',
+      action: '문의하기',
+      email: '이메일로 문의'
+    }
   }
 } as const
 
@@ -137,6 +243,112 @@ const en = {
     notice: 'Notice',
     confirm: 'OK',
     cancel: 'Cancel'
+  },
+
+  home: {
+    hero: {
+      eyebrow: 'Global Aviation Partner',
+      titleTop: 'Connecting you',
+      titleBottom: 'anywhere in the world',
+      lead: 'Charter operations, ground handling, permits and fuel —\nhandled by Interlink Avia through a single point of contact.',
+      primary: 'Talk to us',
+      secondary: 'About us',
+      scroll: 'Scroll'
+    },
+
+    statement: {
+      eyebrow: 'Who we are',
+      lead: 'We go beyond aviation support, becoming the bridge that connects the world.',
+      body:
+        'Interlink Avia is an air charter sales, full-service ground handling and flight support company operating across Korea. From our headquarters and 24/7 operations centre in Seoul, we coordinate ad hoc, private and charter flights through one team.'
+    },
+
+    facts: [
+      { value: 'Seoul', label: 'Headquarters & 24/7 operations centre' },
+      { value: '2000', label: 'Serving the cargo transportation market since' },
+      { value: 'Korea', label: 'Ground handling coverage nationwide' },
+      { value: 'GSA', label: 'Passenger & cargo sales for Russian carriers' }
+    ],
+
+    services: {
+      eyebrow: 'Services',
+      title: 'Every stage of the flight',
+      lead: 'One team handles what the aircraft, the cargo and the crew need — without handing you between desks.',
+      items: [
+        {
+          index: '01',
+          title: 'Charter Services',
+          titleKo: 'Air & Cargo Charter',
+          desc:
+            'Urgent shipments, oversized and non-standard loads that scheduled services cannot solve. We can deliver to airports outside regular flight timetables.',
+          href: '/services',
+          image: '/disc/images/services_bg01.jpg'
+        },
+        {
+          index: '02',
+          title: 'Ground Handling',
+          titleKo: 'Full-service Handling',
+          desc:
+            'From planning to take-off, landing and beyond, every element of the trip is coordinated through a single point of contact and a consistent standard.',
+          href: '/handling',
+          image: '/disc/images/bg_ground-handling.jpg'
+        },
+        {
+          index: '03',
+          title: 'Permits',
+          titleKo: 'Clearances & Slots',
+          desc:
+            'Overflying and landing permits, diplomatic clearances and airport slots, prepared against the requirements of each country and its issuing authority.',
+          href: '/handling',
+          image: '/disc/images/bg_window.jpg'
+        },
+        {
+          index: '04',
+          title: 'Fuel Services',
+          titleKo: 'Refuelling',
+          desc:
+            'Refuelling for any aircraft size, from private jets to airliners and freighters, supported by our relationships with local suppliers.',
+          href: '/handling',
+          image: '/disc/images/bg_fuel-services.jpg'
+        }
+      ]
+    },
+
+    strength: {
+      eyebrow: 'Why Interlink Avia',
+      title: 'The standard we keep',
+      items: [
+        {
+          index: '01',
+          title: 'Technology',
+          titleKo: 'Flight support capability',
+          desc:
+            'A network of aviation ground support professionals across Korea, run from our Seoul headquarters and 24/7 operations centre, covering ad hoc, private and charter flights.'
+        },
+        {
+          index: '02',
+          title: 'GSA Service',
+          titleKo: 'General sales agency',
+          desc:
+            'We provide GSA services in Korea for passenger and cargo sales on behalf of Russian carriers including Yakutia Air, the Ministry for Emergency Situations of Russia and Atlant-Soyuz Air.'
+        },
+        {
+          index: '03',
+          title: 'Customer Service',
+          titleKo: 'How we respond',
+          desc:
+            'Every flight, aircraft and crew receives the same attention to detail, delivered by staff trained to airport operational, safety and quality standards.'
+        }
+      ]
+    },
+
+    cta: {
+      eyebrow: 'Contact',
+      title: 'Planning a flight?',
+      lead: 'Send us the route, the schedule and the cargo details, and we will come back with the options available.',
+      action: 'Contact us',
+      email: 'Email us'
+    }
   }
 } as const
 

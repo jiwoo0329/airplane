@@ -1,531 +1,346 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
+import { useRef, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
+import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Flip } from 'gsap/Flip'
-import { IconCirclePlusFilled } from '@tabler/icons-react';
+import { useGSAP } from '@gsap/react'
 
-gsap.registerPlugin(ScrollTrigger)
-gsap.registerPlugin(Flip)
+import { useI18n } from '@/i18n/LocaleProvider'
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+type ServiceItem = {
+  index: string
+  title: string
+  titleKo: string
+  desc: string
+  href: string
+  image: string
+}
+
+type StrengthItem = {
+  index: string
+  title: string
+  titleKo: string
+  desc: string
+}
+
+type Fact = { value: string; label: string }
 
 export default function Home () {
-  const mainRef = useRef<any>(null)
-  const horRef = useRef<any>(null)
-  const sectionsRef = useRef<(HTMLElement | null)[]>([])
+  const root = useRef<HTMLDivElement>(null)
+  const [activeService, setActiveService] = useState(0)
 
-  useEffect(() => {
-    // 페이지가 로드된 후 'active' 클래스를 추가
-    const videoElement = document.querySelector('.back_video')
-    if (videoElement) {
-      videoElement.classList.add('active')
-    }
-  }, [])
+  const { t, tList, locale } = useI18n()
 
-  useEffect(() => {
-    // #sec02 애니메이션 관련
-    gsap.context(() => {
-      // #sec01
-      ScrollTrigger.create({
-        trigger: '#sec01',
-        start: 'top top',
-        pin: true,
-        pinSpacing: false
-      })
+  const services = tList<ServiceItem>('home.services.items')
+  const strengths = tList<StrengthItem>('home.strength.items')
+  const facts = tList<Fact>('home.facts')
 
-      // #sec02
-      // 완벽한 코드
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '.h-100vh.first', // 애니메이션 시작 지점
-          start: 'center center', // 트리거 시작 위치
-          end: '+=100', // 애니메이션 종료 스크롤 길이
-          pin: true, // 섹션 고정
-          scrub: false // 스크롤과 타임라인 연동
-        }
-      })
+  useGSAP(
+    () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-      // 글자 초기 설정
-      gsap.set('.char', { opacity: 0 })
-      const chars = gsap.utils.toArray('.char')
+      /* ---------------- Hero 인트로 ---------------- */
+      if (!reduced) {
+        const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-      // 글자 fade-in 애니메이션
-      tl.fromTo(
-        chars,
-        { opacity: 0 },
-        {
-          opacity: 1,
-          duration: 0.05,
-          ease: 'power1.out',
-          stagger: { amount: 0.4, from: 'random' }
-        }
-      )
+        intro
+          .fromTo(
+            '.hero_media',
+            { scale: 1.14, filter: 'blur(8px)' },
+            { scale: 1, filter: 'blur(0px)', duration: 2.2, ease: 'expo.out' }
+          )
+          .fromTo(
+            '.hero_eyebrow',
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.8 },
+            '-=1.6'
+          )
+          .fromTo(
+            '.hero_title .line > span',
+            { yPercent: 118 },
+            { yPercent: 0, duration: 1.15, stagger: 0.12, ease: 'expo.out' },
+            '-=0.55'
+          )
+          .fromTo(
+            '.hero_lead',
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.9 },
+            '-=0.7'
+          )
+          .fromTo(
+            '.hero_actions > *',
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 },
+            '-=0.6'
+          )
+          .fromTo('.hero_foot', { opacity: 0 }, { opacity: 1, duration: 0.8 }, '-=0.4')
 
-      // blur 제거 + Flip 적용
-      tl.to(
-        '.blur',
-        {
-          opacity: 0,
-          filter: 'blur(5px)',
-          duration: 1,
-          ease: 'power1.out',
-          stagger: 0.1,
-          onComplete: () => {
-            const state = Flip.getState('.char')
-            document
-              .querySelectorAll('.char.blur')
-              .forEach(el => el.classList.toggle('hide'))
-            Flip.from(state, {
-              duration: 1,
-              absolute: false,
-              nested: true,
-              onEnter: el => gsap.from(el, { autoAlpha: 0 }),
-              onLeave: el => gsap.to(el, { autoAlpha: 0 })
-            })
-          }
-        },
-        '+=0.5'
-      )
-      // 완벽한 코드 끝
-
-      gsap
-        .timeline({
+        /* 히어로 패럴랙스 — 스크롤에 따라 영상이 천천히 밀립니다. */
+        gsap.to('.hero_media', {
+          yPercent: 14,
+          ease: 'none',
           scrollTrigger: {
-            trigger: '.h-100vh.first',
-            start: 'bottom 70%',
+            trigger: '.hero',
+            start: 'top top',
             end: 'bottom top',
-            markers: true,
-            pin: true,
-            scrub: true,
-            anticipatePin: 1
+            scrub: true
           }
         })
-        .to('.real', {
-          opacity: 0,
-          scale: 60,
-          autoAlpha: 0
-          // duration: 0.9
-        })
 
-      // #sec02 배경색 변경
-      ScrollTrigger.create({
-        trigger: '.mean',
-        start: 'top center',
-        // end: 'bottom 5%',
-        markers: true,
-        toggleClass: { targets: '#sec02', className: 'active' }
-      })
-
-      ScrollTrigger.create({
-        trigger: '.mean',
-        start: 'top bottom',
-        // end: "top 40%",
-        scrub: true,
-        animation: gsap.fromTo(
-          '.mean',
-          { x: '-10%', opacity: 0 }, // 시작 상태
-          { x: '0%', opacity: 1, duration: 2 } // 종료 상태
-        )
-        // markers: true
-      })
-
-      // clip_img animation with responsive settings
-      const clipMm = gsap.matchMedia()
-      
-      clipMm.add('(min-width: 769px)', () => {
-        ScrollTrigger.create({
-          trigger: '.clip_img',
-          start: 'bottom bottom',
-          end: 'center center',
-          pin: false,
-          scrub: true,
-          animation: gsap.to('.clip_img', {
-            clipPath: 'inset(0px 0px 0px 300px round 20px)',
-            duration: 5
-          }),
-          markers: true
-        })
-      })
-      
-      clipMm.add('(max-width: 768px)', () => {
-        ScrollTrigger.create({
-          trigger: '.clip_img',
-          start: 'bottom bottom',
-          end: 'top center',
-          pin: false,
-          scrub: 6,
-          animation: gsap.to('.clip_img', {
-            clipPath: 'inset(0px 0px 0px 300px round 20px)',
-            duration: 8
-          }),
-          markers: true
-        })
-      })
-
-      // ScrollTrigger.create({
-      //   trigger: '.h-100vh.first',
-      //   containerAnimation: tl,
-      //   start: 'top top',
-      //   end: '+=1500',
-      //   pin: true,
-      //   scrub: true,
-      //   animation: gsap.to('.real', {
-      //     opacity: 0,
-      //     scale: 5,
-      //   }),
-      //   markers: true
-      // })
-
-      // ✅ 두 번째 스크롤 연동 타임라인
-
-      // ScrollTrigger.create({
-      //   // trigger: '.real-wrapper',
-      //   containerAnimation: tl,
-      //   start: '+=1500 top',
-      //   // end: '+=500',
-      //   pin: true,
-      //   scrub: true,
-      //   animation: gsap.to('.real', {
-      //     opacity: 0,
-      //     scale: 1.2,
-      //   }),
-      //   markers: true
-      // })
-      // const aaa = gsap.timeline({
-      //   scrollTrigger: {
-      //     trigger: '.h-100vh.first',
-      //     pin: true,
-      //     start: 'center center', // 같은 위치에서 시작
-      //     end: 'bottom', // 스크롤 길이
-      //     scrub: true,
-      //   }
-      //   }).to('.real', {
-      //     opacity: 0,
-      //     scale: 1.2, // 🔥 좀 더 커지게 (원하면 값 조정 가능)
-      //   })
-
-      // 가로 스크롤 #sec03 ~ #sec05
-      const hor = horRef.current
-      const sections = sectionsRef.current
-
-      if (!hor || sections.length === 0) return
-
-      const tween = gsap.to(sections, {
-        xPercent: -100 * (sections.length - 1),
-        ease: 'none',
-        containerAnimation: tl,
-        scrollTrigger: {
-          trigger: hor,
-          start: 'top top',
-          end: () => (hor ? `+=${hor.offsetWidth - window.innerWidth}` : 0),
-          pin: true,
-          scrub: 1,
-          snap: {
-            snapTo: 1 / (sections.length - 1),
-            inertia: false,
-            duration: { min: 0.1, max: 0.1 }
-          },
-          invalidateOnRefresh: true,
-          anticipatePin: 1
-        }
-      })
-
-      sections.forEach(section => {
-        if (!section) return
-        const bg = section.querySelector('.bg')
-        if (!bg) return
-
+        /* ---------------- 스테이트먼트 — 단어 단위 점등 ---------------- */
         gsap.fromTo(
-          bg,
-          { scale: 1.08 }, // 시작상태(form)
+          '.statement_lead .word',
+          { opacity: 0.18 },
           {
-            // 끝 상태(to)
-            scale: 1,
+            opacity: 1,
+            ease: 'none',
+            stagger: 0.4,
             scrollTrigger: {
-              // 스크롤의 위치에 따라 이 tween을 재생/반전(또는 scrub)
-              trigger: section, // 이 ScrollTrigger가 기준으로 삼을 요소, 트리거 대상
-              containerAnimation: tween, // hor 스크롤과 연동
-              start: 'left center', // 트리거 시작점
-              end: 'right center', // 트리거 종료점
-              toggleActions: 'play reverse play reverse' // ScrollTrigger의 간단한 동작 제어 문자열
-            },
-            duration: 5
+              trigger: '.statement_lead',
+              start: 'top 78%',
+              end: 'bottom 55%',
+              scrub: 0.6
+            }
           }
         )
+      } else {
+        gsap.set('.hero_title .line > span', { yPercent: 0 })
+        gsap.set(
+          ['.hero_eyebrow', '.hero_lead', '.hero_actions > *', '.hero_foot'],
+          { opacity: 1, y: 0 }
+        )
+        gsap.set('.statement_lead .word', { opacity: 1 })
+      }
 
-        const subject = section.querySelector('.title')
-        const text = section.querySelector('.text_box')
-        const slide_tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            containerAnimation: tween,
-            start: 'left center',
-            end: 'right center',
-            toggleActions: 'play reverse play reverse'
-          }
+      /* ---------------- 서비스 — 스티키 비주얼 인덱스 ---------------- */
+      const items = gsap.utils.toArray<HTMLElement>('.services_item')
+
+      items.forEach((item, i) => {
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top 62%',
+          end: 'bottom 62%',
+          onEnter: () => setActiveService(i),
+          onEnterBack: () => setActiveService(i)
         })
-        slide_tl.fromTo(
-          subject,
-          { y: '20%', opacity: 0 },
-          { y: '0%', opacity: 1, duration: 1 }
-        )
-        slide_tl.fromTo(
-          text,
-          { y: '30%', opacity: 0 },
-          { y: '0%', opacity: 1, duration: 1.5 }
-        )
       })
-
-      // #sec06
-      // const ani9 = gsap.timeline();
-      // ani9.to("#sec06 .bg",{scale:10, duration: 2})
-      //     .to("#sec06 .bg",{autoAlpha : 0})
-
-      // ScrollTrigger.create({
-      //     animation: ani9,
-      //     trigger:"#sec06",
-      //     start:"top top",
-      //     end: "+=4000",
-      //     scrub: true,
-      //     pin: true,
-      // });
-
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: '.textBox', // 요소가 뷰포트에 드러나는 순간부터 애니메이션이 작동
-            pinnedContainer: '.textBox', // 고정할 영역
-            start: 'center center',
-            end: '+=2000',
-            markers: true,
-            scrub: 1,
-            pin: true
-          }
-        })
-        .fromTo(
-          '.textBox .mask span',
-          { backgroundSize: '0% 100%'},
-          {
-            backgroundSize: '100% 100%'
-          }
-        )
-        .fromTo('#sec06 .bg', { scale: 1 }, { scale: 5, duration: 2 }, 0) // 0: 동시 실행
-
-      // gsap.fromTo('.textBox .mask span',
-      //   {backgroundSize: '0% 100%'},
-      //   {
-      //     backgroundSize: '100% 100%',
-      //     scrollTrigger: {
-      //       trigger: '.textBox', // 요소가 뷰포트에 드러나는 순간부터 애니메이션이 작동
-      //       pinnedContainer:'.textBox', // 고정할 영역
-      //       start: "center center",
-      //       end: '+=4000',
-      //       markers: true,
-      //       scrub: 1,
-      //       pin: true
-      //     },
-      // })
-
-      // gsap.to(lettersRef.current, {
-      //   scrollTrigger: {
-      //     trigger: triggerRef.current, // 요소가 뷰포트에 드러나는 순간부터 애니메이션이 작동
-      //     scrub: true, // 하위요소를 하나씩 순차적으로 하고 싶어서 등록
-      //     pin: true,
-      //     start: 'center center', // 셀렉터로 등록한 요소의 상단이 뷰포트의 바닥에 있을 때 시작
-      //     end: '+=1500', // 바닥 80프로에서 완료
-      //     markers: true // 트리거 마커의 표시(boolean)
-      //   },
-      //   color: '#82AE40',
-      //   duration: 1,
-      //   // stagger: 0.05
-      // })
-    }, mainRef)
-
-    // const firstVerticalContext = gsap.timeline({
-    // 	scrollTrigger: {
-    // 		trigger: ".first",
-    // 		start: "top top",
-    // 		endTrigger: "#hor",
-    // 		end: "bottom bottom",
-    // 		snap: {
-    // 			snapTo: 1,
-    // 			duration: { min: 0.25, max: 0.75 },
-    // 			delay: 0.125,
-    // 			ease: "power1.inOut"
-    // 		}
-    // 	}
-    // });
-
-    return () => {
-      // Cleanup
-      // tween.kill()
-      ScrollTrigger.getAll().forEach(t => t.kill())
-    }
-  }, [])
-
-  const text =
-    'At Interlink Avia, we have the resources available to be able to fulfill your request quickly and efficiently.'
-
-  const [lettersRef, setlettersRef] = useArrayRef()
-
-  function useArrayRef<T> () {
-    const refs = useRef<T[]>([])
-    refs.current = []
-    const setRef = (ref: T | null) => {
-      if (ref) refs.current.push(ref)
-    }
-    return [refs, setRef] as const
-  }
-
-  const triggerRef = useRef(null)
+    },
+    { scope: root, dependencies: [locale], revertOnUpdate: true }
+  )
 
   return (
-    <main className='main' ref={mainRef}>
-      <section className='home first' id='sec01'>
-        <video className='back_video' autoPlay muted loop playsInline preload='metadata' style={{scale: 1.2}}> 
-          <source src='/disc/images/main_video_02.mp4' type='video/mp4' />
-          Your browser is not supported!
-        </video>
-        <div className='content'>
-          <h3>
-            A reliable partner
-            <br />
-            creating the future of aviation together
-          </h3>
+    <div className='home' ref={root}>
+      {/* ============================ HERO ============================ */}
+      <section className='hero' data-hero-overlay>
+        <div className='hero_media'>
+          <video
+            className='hero_video'
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload='metadata'
+            poster='/disc/images/bg_window.jpg'
+            aria-hidden
+          >
+            <source src='/disc/images/main_video_02.mp4' type='video/mp4' />
+          </video>
+          <span className='hero_scrim' aria-hidden />
         </div>
-      </section>
 
-      <section id='sec02'>
-        <div className='container'>
-          <div className='h-100vh first'>
-            <div className='real'>
-              <span className='char'>I</span>
-              <span className='char'>n</span>
-              <span className='char'>t</span>
-              <span className='char'>e</span>
-              <span className='char'>r</span>
-              <span className='char'>l</span>
-              <span className='char'>i</span>
-              <span className='char'>n</span>
-              <span className='char'>k</span>
-              <span className='char blur'>&nbsp;<IconCirclePlusFilled />&nbsp;</span>
-              <span className='char'>A</span>
-              <span className='char'>v</span>
-              <span className='char'>i</span>
-              <span className='char'>a</span>
-              <span className='char blur'>t</span>
-              <span className='char blur'>i</span>
-              <span className='char blur'>o</span>
-              <span className='char blur'>n</span>
-            </div>
-          </div>
-          <div className='sec02_2 second'>
-            <div className='mean'>
-              <span className='circle_sub_text'>We go beyond aviation support,</span>
-              <br />
-              becoming the bridge that connects the world.
-            </div>
-            <div className='clip_img'></div>
-          </div>
-        </div>
-      </section>
+        <div className='hero_inner container container--wide'>
+          <p className='eyebrow hero_eyebrow'>{t('home.hero.eyebrow')}</p>
 
-      {/* 가로 슬라이드 컨테이너 */}
-      <div ref={horRef} id='hor'>
-        <section
-          id='sec03'
-          ref={el => {
-            if (el) sectionsRef.current[0] = el
-          }}
-        >
-          <div className='wrap'>
-            <div className='container'>
-              <div className='title'>
-                <span className='top'>Business</span>
-                <br />
-                Leading the Aviation
-              </div>
-              <p className='text_box'>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                Veritatis neque, iure, repellendus esse laboriosam perspiciatis
-                quisquam corrupti nihil inventore totam dignissimos enim,
-                molestias aliquam ipsa sit. Facilis quis doloribus tempora.
-              </p>
-            </div>
-            <div className='bg'></div>
-          </div>
-        </section>
-        <section
-          id='sec04'
-          ref={el => {
-            if (el) sectionsRef.current[1] = el
-          }}
-        >
-          <div className='wrap'>
-            <div className='container'>
-              <div className='title'>
-                <span className='top'>Business</span>
-                <br />
-                CHARTER SERVICES
-              </div>
-              <p className='text_box'>
-                We provide swift worldwide transportation by charter flights.
-                Urgency, safety, time saving, ability to deliver a cargo to
-                airports not specified in regular flights&lsquo; time schedule,
-                are the main advantages of the cargo charter.
-              </p>
-            </div>
-            <div className='bg'></div>
-          </div>
-        </section>
-        <section
-          id='sec05'
-          ref={el => {
-            if (el) sectionsRef.current[2] = el
-          }}
-        >
-          <div className='wrap'>
-            <div className='container'>
-              <div className='title'>
-                <span className='top'>Business</span>
-                <br />
-                GROUND HANDLING
-              </div>
-              <p className='text_box'>
-                Interlink Avia can take care of all the details of your trip
-                from planning to take-off, landing and beyond. Our services
-                provide a consistent experience and single point of contact for
-                coordination of all elements of your trip.
-              </p>
-            </div>
-            <div className='bg'></div>
-          </div>
-        </section>
-      </div>
-      {/* // 가로 슬라이드 컨테이너 */}
-
-      <section id='sec06'>
-        <div className='container'>
-          <div className='spacing-small'></div>
-          {/* <div className='bg'></div> */}
-          {/* <p className='text_box' ref={triggerRef}>
-            {text.split('').map((letter, idx) => (
-              <span className='reveal-text' ref={setlettersRef} key={idx}>
-                {letter}
-              </span>
-            ))}
-          </p> */}
-
-          <div className='textBox'>
-            <div className='bg'></div>
-            <span className='mask'>
-              <span className='text'>{text}</span>
+          <h1 className='hero_title t-display'>
+            <span className='line'>
+              <span>{t('home.hero.titleTop')}</span>
             </span>
-          </div>
+            <span className='line'>
+              <span>{t('home.hero.titleBottom')}</span>
+            </span>
+          </h1>
 
-          <div className='spacing'></div>
+          <p className='hero_lead'>{t('home.hero.lead')}</p>
+
+          <div className='hero_actions'>
+            <Link href='/contact' className='btn btn--primary btn--lg'>
+              <span className='btn_label'>{t('home.hero.primary')}</span>
+              <ArrowRight aria-hidden />
+            </Link>
+            <Link href='/about-us' className='btn btn--outline btn--lg hero_btn_ghost'>
+              <span className='btn_label'>{t('home.hero.secondary')}</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className='hero_foot container container--wide'>
+          <span className='hero_scroll'>
+            <ArrowDown aria-hidden />
+            {t('home.hero.scroll')}
+          </span>
+          <span className='hero_brandline'>{t('brand.tagline')}</span>
         </div>
       </section>
-    </main>
+
+      {/* ========================= STATEMENT ========================== */}
+      <section className='section statement'>
+        <div className='container'>
+          <p className='eyebrow reveal'>{t('home.statement.eyebrow')}</p>
+
+          <p className='statement_lead'>
+            {t('home.statement.lead')
+              .split(' ')
+              .map((word, i) => (
+                <span className='word' key={`${word}-${i}`}>
+                  {word}{' '}
+                </span>
+              ))}
+          </p>
+
+          <p className='statement_body t-lead reveal'>{t('home.statement.body')}</p>
+        </div>
+
+        <div className='container'>
+          <dl className='facts'>
+            {facts.map(fact => (
+              <div className='fact reveal_item' key={fact.value}>
+                <dt className='fact_value'>{fact.value}</dt>
+                <dd className='fact_label'>{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ========================== SERVICES ========================== */}
+      <section className='section services inverse'>
+        <div className='container container--wide'>
+          <div className='section_head section_head--split'>
+            <div className='section_head_text'>
+              <p className='eyebrow reveal'>{t('home.services.eyebrow')}</p>
+              <h2 className='t-h2 reveal'>{t('home.services.title')}</h2>
+            </div>
+            <p className='t-body services_lead reveal'>{t('home.services.lead')}</p>
+          </div>
+
+          <div className='services_layout'>
+            <div className='services_visual' aria-hidden>
+              {services.map((service, i) => (
+                <div
+                  className={`services_visual_item ${activeService === i ? 'is-active' : ''}`.trim()}
+                  key={service.index}
+                >
+                  <Image
+                    src={service.image}
+                    alt=''
+                    fill
+                    sizes='(max-width: 1024px) 100vw, 45vw'
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+              ))}
+              <span className='services_visual_index'>
+                {services[activeService]?.index}
+                <em>/ {String(services.length).padStart(2, '0')}</em>
+              </span>
+            </div>
+
+            <ol className='services_list'>
+              {services.map((service, i) => (
+                <li
+                  className={`services_item ${activeService === i ? 'is-active' : ''}`.trim()}
+                  key={service.index}
+                >
+                  <Link href={service.href} className='services_item_link'>
+                    <span className='index-num services_item_index'>{service.index}</span>
+
+                    <span className='services_item_body'>
+                      <span className='services_item_titles'>
+                        <span className='services_item_title t-h3'>{service.title}</span>
+                        <span className='services_item_sub'>{service.titleKo}</span>
+                      </span>
+
+                      <span className='services_item_media'>
+                        <Image
+                          src={service.image}
+                          alt=''
+                          fill
+                          sizes='100vw'
+                          style={{ objectFit: 'cover' }}
+                        />
+                      </span>
+
+                      <span className='services_item_desc'>{service.desc}</span>
+
+                      <span className='services_item_more'>
+                        {t('action.learnMore')}
+                        <ArrowUpRight aria-hidden />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================== STRENGTH ========================== */}
+      <section className='section strength'>
+        <div className='container'>
+          <div className='section_head'>
+            <p className='eyebrow reveal'>{t('home.strength.eyebrow')}</p>
+            <h2 className='t-h2 reveal'>{t('home.strength.title')}</h2>
+          </div>
+
+          <ul className='strength_list'>
+            {strengths.map(item => (
+              <li className='strength_item reveal_item' key={item.index}>
+                <span className='strength_index'>{item.index}</span>
+                <h3 className='strength_title t-h4'>{item.title}</h3>
+                <p className='strength_sub'>{item.titleKo}</p>
+                <p className='strength_desc t-sm'>{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ============================= CTA ============================ */}
+      <section className='home_cta'>
+        <div className='home_cta_bg'>
+          <Image
+            src='/disc/images/bg_connectsWorld.jpg'
+            alt=''
+            fill
+            sizes='100vw'
+            style={{ objectFit: 'cover' }}
+          />
+          <span className='home_cta_scrim' aria-hidden />
+        </div>
+
+        <div className='container home_cta_inner'>
+          <p className='eyebrow reveal'>{t('home.cta.eyebrow')}</p>
+          <h2 className='t-h1 reveal'>{t('home.cta.title')}</h2>
+          <p className='t-lead reveal'>{t('home.cta.lead')}</p>
+
+          <div className='home_cta_actions reveal'>
+            <Link href='/contact' className='btn btn--primary btn--lg'>
+              <span className='btn_label'>{t('home.cta.action')}</span>
+              <ArrowRight aria-hidden />
+            </Link>
+            <a href='mailto:sel@interlinkair.com' className='btn btn--outline btn--lg'>
+              <Mail aria-hidden />
+              <span className='btn_label'>{t('home.cta.email')}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }
