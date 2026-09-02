@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
@@ -44,41 +44,39 @@ export default function Home () {
     () => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-      /* ---------------- Hero 인트로 ---------------- */
+      /* ---------------- Hero 인트로 ----------------
+         "숨김" 초기 상태는 CSS 가 아니라 여기(페인트 직전)에서 넣습니다.
+         JS 가 실행되지 않거나 실패해도 히어로 문구는 그대로 보입니다. */
       if (!reduced) {
+        gsap.set('.hero_media', { scale: 1.14, filter: 'blur(8px)' })
+        gsap.set('.hero_eyebrow', { opacity: 0, y: 16 })
+        gsap.set('.hero_title .line > span', { yPercent: 118 })
+        gsap.set(['.hero_lead', '.hero_actions > *'], { opacity: 0, y: 18 })
+        gsap.set('.hero_foot', { opacity: 0 })
+        gsap.set('.statement_lead .word', { opacity: 0.18 })
+
         const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
         intro
-          .fromTo(
-            '.hero_media',
-            { scale: 1.14, filter: 'blur(8px)' },
-            { scale: 1, filter: 'blur(0px)', duration: 2.2, ease: 'expo.out' }
-          )
-          .fromTo(
-            '.hero_eyebrow',
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.8 },
-            '-=1.6'
-          )
-          .fromTo(
+          .to('.hero_media', {
+            scale: 1,
+            filter: 'blur(0px)',
+            duration: 1.6,
+            ease: 'expo.out'
+          })
+          .to('.hero_eyebrow', { opacity: 1, y: 0, duration: 0.7 }, '-=1.15')
+          .to(
             '.hero_title .line > span',
-            { yPercent: 118 },
-            { yPercent: 0, duration: 1.15, stagger: 0.12, ease: 'expo.out' },
-            '-=0.55'
+            { yPercent: 0, duration: 1, stagger: 0.1, ease: 'expo.out' },
+            '-=0.45'
           )
-          .fromTo(
-            '.hero_lead',
-            { opacity: 0, y: 18 },
-            { opacity: 1, y: 0, duration: 0.9 },
-            '-=0.7'
-          )
-          .fromTo(
+          .to('.hero_lead', { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
+          .to(
             '.hero_actions > *',
-            { opacity: 0, y: 18 },
-            { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 },
-            '-=0.6'
+            { opacity: 1, y: 0, duration: 0.6, stagger: 0.09 },
+            '-=0.5'
           )
-          .fromTo('.hero_foot', { opacity: 0 }, { opacity: 1, duration: 0.8 }, '-=0.4')
+          .to('.hero_foot', { opacity: 1, duration: 0.7 }, '-=0.35')
 
         /* 히어로 패럴랙스 — 스크롤에 따라 영상이 천천히 밀립니다. */
         gsap.to('.hero_media', {
@@ -93,28 +91,17 @@ export default function Home () {
         })
 
         /* ---------------- 스테이트먼트 — 단어 단위 점등 ---------------- */
-        gsap.fromTo(
-          '.statement_lead .word',
-          { opacity: 0.18 },
-          {
-            opacity: 1,
-            ease: 'none',
-            stagger: 0.4,
-            scrollTrigger: {
-              trigger: '.statement_lead',
-              start: 'top 78%',
-              end: 'bottom 55%',
-              scrub: 0.6
-            }
+        gsap.to('.statement_lead .word', {
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.4,
+          scrollTrigger: {
+            trigger: '.statement_lead',
+            start: 'top 78%',
+            end: 'bottom 55%',
+            scrub: 0.6
           }
-        )
-      } else {
-        gsap.set('.hero_title .line > span', { yPercent: 0 })
-        gsap.set(
-          ['.hero_eyebrow', '.hero_lead', '.hero_actions > *', '.hero_foot'],
-          { opacity: 1, y: 0 }
-        )
-        gsap.set('.statement_lead .word', { opacity: 1 })
+        })
       }
 
       /* ---------------- 서비스 — 스티키 비주얼 인덱스 ---------------- */
@@ -188,21 +175,25 @@ export default function Home () {
       </section>
 
       {/* ========================= STATEMENT ========================== */}
-      <section className='section statement'>
+      <section className='section statement' id='statement'>
         <div className='container'>
           <p className='eyebrow reveal'>{t('home.statement.eyebrow')}</p>
 
-          <p className='statement_lead'>
-            {t('home.statement.lead')
-              .split(' ')
-              .map((word, i) => (
-                <span className='word' key={`${word}-${i}`}>
-                  {word}{' '}
-                </span>
-              ))}
-          </p>
+          <div className='statement_grid'>
+            {/* 단어별 점등을 위해 어절 단위로 감쌉니다.
+                공백은 span 밖의 텍스트 노드로 두어야 inline-block 사이에서 살아남습니다. */}
+            <p className='statement_lead'>
+              {t('home.statement.lead')
+                .split(' ')
+                .map((word, i) => (
+                  <Fragment key={`${word}-${i}`}>
+                    <span className='word'>{word}</span>{' '}
+                  </Fragment>
+                ))}
+            </p>
 
-          <p className='statement_body t-lead reveal'>{t('home.statement.body')}</p>
+            <p className='statement_body t-lead reveal'>{t('home.statement.body')}</p>
+          </div>
         </div>
 
         <div className='container'>
@@ -218,7 +209,7 @@ export default function Home () {
       </section>
 
       {/* ========================== SERVICES ========================== */}
-      <section className='section services inverse'>
+      <section className='section services inverse' id='services'>
         <div className='container container--wide'>
           <div className='section_head section_head--split'>
             <div className='section_head_text'>
@@ -291,7 +282,7 @@ export default function Home () {
       </section>
 
       {/* ========================== STRENGTH ========================== */}
-      <section className='section strength'>
+      <section className='section strength' id='strength'>
         <div className='container'>
           <div className='section_head'>
             <p className='eyebrow reveal'>{t('home.strength.eyebrow')}</p>
@@ -312,7 +303,7 @@ export default function Home () {
       </section>
 
       {/* ============================= CTA ============================ */}
-      <section className='home_cta'>
+      <section className='home_cta' id='home-cta'>
         <div className='home_cta_bg'>
           <Image
             src='/disc/images/bg_connectsWorld.jpg'

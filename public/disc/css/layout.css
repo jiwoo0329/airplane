@@ -480,12 +480,12 @@ html[data-theme='dark'] .site_header.is-solid .brand_logo .logo_light { opacity:
 /* 항공 모티프 — 우하단 동심원. 장식이지만 소리 내지 않을 만큼만 노출합니다. */
 .footer_motif {
   position: absolute;
-  right: clamp(-14rem, -8rem - 8vw, -4rem);
-  bottom: clamp(-16rem, -10rem - 8vw, -6rem);
+  right: -16%;
+  bottom: -42%;
   z-index: -1;
-  width: clamp(24rem, 18rem + 18vw, 38rem);
+  width: min(34rem, 46%);
   aspect-ratio: 1;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-soft);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -498,12 +498,13 @@ html[data-theme='dark'] .site_header.is-solid .brand_logo .logo_light { opacity:
   border-radius: 50%;
 }
 
-.footer_motif::before { inset: 13%; }
+.footer_motif::before { inset: 14%; }
 
-.footer_motif::after {
-  inset: 28%;
-  border-color: var(--line);
-  border-style: dashed;
+.footer_motif::after { inset: 30%; border-style: dashed; }
+
+/* 좁은 화면에서는 장식을 접습니다 */
+@media (max-width: 900px) {
+  .footer_motif { display: none; }
 }
 
 .footer_top {
@@ -518,8 +519,8 @@ html[data-theme='dark'] .site_header.is-solid .brand_logo .logo_light { opacity:
 .footer_logo {
   position: relative;
   display: block;
-  width: 196px;
-  height: 44px;
+  width: 216px;
+  height: 33px;
 }
 
 .footer_logo img {

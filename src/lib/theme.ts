@@ -8,7 +8,10 @@ export type Theme = 'light' | 'dark'
 export const THEME_STORAGE_KEY = 'ila-theme'
 
 /**
- * 첫 페인트 이전에 html[data-theme] 을 확정해 화면 깜빡임(FOUC)을 막습니다.
- * 저장된 선택값이 없으면 OS 설정을 따릅니다.
+ * 첫 페인트 이전에 실행되는 부트 스크립트.
+ *
+ * 1. html[data-theme] 확정 — 화면 깜빡임(FOUC) 방지. 저장값이 없으면 OS 설정을 따릅니다.
+ * 2. html.js 부착 — 스크롤 등장 효과의 "숨김" 초기 상태를 이 클래스로 한정합니다.
+ *    JS 가 실행되지 않으면 클래스가 붙지 않고, 콘텐츠는 처음부터 보이는 상태가 됩니다.
  */
-export const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('${THEME_STORAGE_KEY}');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(s==='light'||s==='dark')?s:(m?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`
+export const THEME_INIT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('${THEME_STORAGE_KEY}');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(s==='light'||s==='dark')?s:(m?'dark':'light');d.setAttribute('data-theme',t);}catch(e){}})();`

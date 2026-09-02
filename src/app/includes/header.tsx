@@ -47,25 +47,48 @@ export default function Header () {
     let lastY = window.scrollY
     let ticking = false
 
+    /**
+     * 불투명 배경으로 바꾸는 지점.
+     * 어두운 히어로가 아직 화면을 채우고 있는데 헤더만 흰색으로 바뀌면
+     * 영상 위에 흰 띠가 얹힌 것처럼 보이므로, 히어로를 거의 다 지난 뒤에 전환합니다.
+     */
+    let solidFrom = 40
+
+    const measure = () => {
+      const hero = document.querySelector<HTMLElement>('[data-hero-overlay]')
+      solidFrom = overlay && hero ? Math.max(40, hero.offsetHeight - 160) : 40
+    }
+
     const onScroll = () => {
       if (ticking) return
       ticking = true
 
       window.requestAnimationFrame(() => {
         const y = window.scrollY
-        setScrolled(y > 40)
+        setScrolled(y > solidFrom)
         // 메뉴가 열려 있을 때는 헤더를 항상 노출합니다.
-        setHidden(!menuOpen && y > 220 && y > lastY)
+        setHidden(!menuOpen && y > solidFrom + 120 && y > lastY)
         lastY = y
         ticking = false
       })
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const onResize = () => {
+      measure()
+      onScroll()
+    }
+
+    measure()
     onScroll()
 
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [menuOpen])
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [menuOpen, overlay, pathname])
 
   /* 메뉴 열림 처리 — 스크롤 잠금 + 링크 순차 등장 + ESC 닫기 */
   useEffect(() => {
