@@ -74,10 +74,6 @@ export default function Footer () {
             </a>
           </div>
         </div>
-
-        <span className='footer_wordmark' aria-hidden>
-          INTERLINK AVIA
-        </span>
       </div>
     </footer>
   )

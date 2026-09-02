@@ -158,8 +158,10 @@ export default function Header () {
           </nav>
 
           <div className='header_actions'>
-            <LangSwitch className='desktop_only' />
-            <ThemeToggle />
+            <div className='header_utils'>
+              <LangSwitch className='desktop_only' />
+              <ThemeToggle />
+            </div>
 
             <Link href='/contact' className='btn btn--primary btn--sm header_cta desktop_only'>
               <span className='btn_label'>{t('action.contact')}</span>

@@ -5,131 +5,129 @@
 
 /* --------------------------------------------------------------------------
    Button
+   기업 사이트 톤 — 각진 형태, 과장된 모션 없이 색 전환만으로 상태를 알립니다.
    -------------------------------------------------------------------------- */
 
 .btn {
-  --btn-h: 54px;
-  position: relative;
+  --btn-h: 52px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
   height: var(--btn-h);
-  padding-inline: var(--sp-8);
-  border-radius: var(--r-pill);
+  padding-inline: var(--sp-7, 1.75rem);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
   font-family: var(--font-display);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  overflow: hidden;
-  isolation: isolate;
-  transition: transform var(--dur-base) var(--ease-out),
-              background-color var(--dur-base) var(--ease-out),
-              border-color var(--dur-base) var(--ease-out),
-              color var(--dur-base) var(--ease-out),
-              box-shadow var(--dur-base) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
 }
 
-.btn svg { width: 18px; height: 18px; flex: none; }
+.btn svg { width: 17px; height: 17px; flex: none; }
 
-.btn .btn_label {
-  position: relative;
-  z-index: 1;
-  display: block;
-}
+.btn .btn_label { display: block; }
 
-/* 호버 시 아래에서 차오르는 면 */
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  transform: translateY(101%);
+.btn svg:last-child {
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.btn:hover::after,
-.btn:focus-visible::after { transform: translateY(0); }
+.btn:hover svg:last-child { transform: translateX(3px); }
 
-.btn > * { position: relative; z-index: 1; }
-
-.btn:active { transform: translateY(1px); }
-
-/* Primary — 브랜드 그린 면 */
+/* Primary — 흰 글자를 얹는 딥 그린 (라이트), 밝은 그린 (다크) */
 .btn--primary {
-  background: var(--brand-500);
-  color: var(--on-accent);
-  box-shadow: var(--shadow-accent);
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-fg);
 }
 
-.btn--primary::after { background: var(--brand-900); }
 .btn--primary:hover,
-.btn--primary:focus-visible { color: #ffffff; }
+.btn--primary:focus-visible {
+  background: var(--cta-bg-hover);
+  border-color: var(--cta-bg-hover);
+}
 
-/* Solid — 잉크 면 */
+/* Solid — 본문 잉크 면 */
 .btn--solid {
   background: var(--fg);
+  border-color: var(--fg);
   color: var(--bg);
 }
 
-.btn--solid::after { background: var(--brand-500); }
 .btn--solid:hover,
-.btn--solid:focus-visible { color: var(--on-accent); }
+.btn--solid:focus-visible {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-fg);
+}
 
 /* Outline — 선 */
 .btn--outline {
   background: transparent;
-  border: 1px solid var(--line);
+  border-color: var(--line);
   color: var(--fg);
 }
 
-.btn--outline::after { background: var(--fg); }
 .btn--outline:hover,
 .btn--outline:focus-visible {
+  background: var(--fg);
   border-color: var(--fg);
   color: var(--bg);
+}
+
+/* Line — 목록 안에서 쓰는 작은 사각 버튼 */
+.btn--line {
+  --btn-h: 40px;
+  padding-inline: var(--sp-4);
+  background: transparent;
+  border-color: var(--line);
+  color: var(--fg);
+  font-size: var(--fs-xs);
+}
+
+.btn--line:hover,
+.btn--line:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 /* Ghost — 텍스트 + 밑줄 */
 .btn--ghost {
   height: auto;
   padding: var(--sp-2) 0;
+  border: 0;
   border-radius: 0;
   background: none;
   color: var(--fg);
   box-shadow: none;
+  border-bottom: 1px solid var(--line);
 }
 
-.btn--ghost::after {
-  transform: none;
-  inset: auto 0 0 0;
-  height: 1px;
-  background: var(--accent);
-  transform-origin: left;
-  scale: 0 1;
-  transition: scale var(--dur-base) var(--ease-out);
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  color: var(--accent-ink);
+  border-bottom-color: var(--accent);
 }
 
-.btn--ghost:hover::after,
-.btn--ghost:focus-visible::after { scale: 1 1; }
-.btn--ghost:hover { color: var(--accent-ink); }
-.btn--ghost:active { transform: none; }
-
-.btn--sm { --btn-h: 44px; padding-inline: var(--sp-6); font-size: var(--fs-xs); }
-.btn--lg { --btn-h: 62px; padding-inline: var(--sp-10); }
+.btn--sm    { --btn-h: 42px; padding-inline: var(--sp-5); font-size: var(--fs-xs); }
+.btn--lg    { --btn-h: 58px; padding-inline: var(--sp-8); font-size: var(--fs-body); }
 .btn--block { width: 100%; }
 
-/* 아이콘 전용 원형 버튼 */
+/* 아이콘 전용 사각 버튼 */
 .icon_btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-pill);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
   border: 1px solid var(--line);
   color: var(--fg);
   background: transparent;
@@ -148,23 +146,21 @@
 .link_arrow {
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
   font-family: var(--font-display);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
   color: var(--fg);
 }
 
 .link_arrow svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   transition: transform var(--dur-base) var(--ease-out);
 }
 
 .link_arrow:hover { color: var(--accent-ink); }
-.link_arrow:hover svg { transform: translateX(5px); }
+.link_arrow:hover svg { transform: translateX(4px); }
 
 /* --------------------------------------------------------------------------
    Badge / Tag
@@ -174,9 +170,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  height: 30px;
-  padding-inline: var(--sp-4);
-  border-radius: var(--r-pill);
+  height: 28px;
+  padding-inline: var(--sp-3);
+  border-radius: var(--r-xs);
   border: 1px solid var(--line);
   background: var(--accent-soft);
   color: var(--accent-ink);
@@ -211,9 +207,8 @@
 }
 
 .card--hover:hover {
-  transform: translateY(-6px);
   border-color: var(--accent);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .card--flat { background: transparent; border-color: transparent; padding: 0; }
@@ -405,18 +400,23 @@
   justify-content: center;
   width: 100%;
   height: 50px;
-  border-radius: var(--r-pill);
-  background: var(--brand-500);
-  color: var(--on-accent);
+  border: 1px solid var(--cta-bg);
+  border-radius: var(--r-md);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
   font-family: var(--font-display);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-wide);
+  letter-spacing: 0.01em;
   transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
               color var(--dur-fast) var(--ease-out);
 }
 
-.alert_button:hover { background: var(--brand-900); color: #ffffff; }
+.alert_button:hover {
+  background: var(--cta-bg-hover);
+  border-color: var(--cta-bg-hover);
+}
 
 .confirm_buttons { display: flex; gap: var(--sp-3); }
 
@@ -437,7 +437,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   color: var(--fg-muted);
   font-size: 0;
   transition: background-color var(--dur-fast) var(--ease-out),

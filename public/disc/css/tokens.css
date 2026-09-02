@@ -39,13 +39,17 @@
   --surface-alt:   var(--n-050);
   --fg:            var(--n-900);
   --fg-muted:      var(--n-600);
-  --fg-faint:      var(--n-400);
+  --fg-faint:      var(--n-500);   /* n-400 은 대비 2.76:1 로 미달 → n-500 으로 (4.58:1) */
   --line:          var(--n-200);
   --line-soft:     var(--n-100);
   --accent:        var(--brand-500);
   --accent-ink:    var(--brand-800);   /* 라이트 배경 위 초록 "텍스트" 전용 (대비 9:1) */
   --accent-soft:   var(--brand-050);
   --on-accent:     #0d1206;            /* 브랜드 그린 위에 얹는 글자색 */
+  /* CTA — 라이트에서는 딥 그린 + 흰 글자(대비 7.8:1)로 신뢰감을 우선합니다 */
+  --cta-bg:        var(--brand-800);
+  --cta-bg-hover:  var(--brand-900);
+  --cta-fg:        #ffffff;
   --overlay:       rgba(14, 18, 11, 0.58);
   --scrim-top:     rgba(14, 18, 11, 0.72);
   --scrim-bottom:  rgba(14, 18, 11, 0.28);
@@ -58,9 +62,9 @@
   --font-mono:    ui-monospace, 'SFMono-Regular', 'Consolas', monospace;
 
   /* fluid scale — 390px ~ 1920px 기준 */
-  --fs-display: clamp(2.75rem, 1.30rem + 5.95vw, 6rem);      /* 44 → 96 */
-  --fs-h1:      clamp(2.125rem, 1.35rem + 3.20vw, 4rem);     /* 34 → 64 */
-  --fs-h2:      clamp(1.75rem, 1.30rem + 1.85vw, 2.75rem);   /* 28 → 44 */
+  --fs-display: clamp(2.25rem, 1.55rem + 2.90vw, 4.5rem);    /* 36 → 72 */
+  --fs-h1:      clamp(1.875rem, 1.42rem + 1.85vw, 3.25rem);  /* 30 → 52 */
+  --fs-h2:      clamp(1.625rem, 1.32rem + 1.25vw, 2.375rem); /* 26 → 38 */
   --fs-h3:      clamp(1.25rem, 1.09rem + 0.65vw, 1.625rem);  /* 20 → 26 */
   --fs-h4:      clamp(1.0625rem, 1.00rem + 0.26vw, 1.25rem); /* 17 → 20 */
   --fs-lead:    clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
@@ -74,9 +78,9 @@
   --lh-base:  1.7;
   --lh-loose: 1.85;
 
-  --ls-display: -0.03em;
-  --ls-tight:   -0.02em;
-  --ls-base:    -0.01em;
+  --ls-display: -0.02em;
+  --ls-tight:   -0.015em;
+  --ls-base:    -0.005em;
   --ls-wide:    0.08em;
   --ls-eyebrow: 0.22em;
 
@@ -88,7 +92,8 @@
 
   /* ---------- Spacing (4px base) ---------- */
   --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;  --sp-4: 1rem;
-  --sp-5: 1.25rem;  --sp-6: 1.5rem;   --sp-8: 2rem;     --sp-10: 2.5rem;
+  --sp-5: 1.25rem;  --sp-6: 1.5rem;   --sp-7: 1.75rem;  --sp-8: 2rem;
+  --sp-10: 2.5rem;
   --sp-12: 3rem;    --sp-16: 4rem;    --sp-20: 5rem;    --sp-24: 6rem;
   --sp-32: 8rem;
 
@@ -100,15 +105,15 @@
   --container-wide: 1560px;
   --container-text: 780px;
   --gutter:         clamp(1.25rem, 0.6rem + 2.7vw, 3.75rem); /* 20 → 60 */
-  --header-h:       84px;
-  --header-h-sm:    64px;
+  --header-h:       92px;
+  --header-h-sm:    68px;
 
-  /* ---------- Radius (절제 — 작은 곡률) ---------- */
+  /* ---------- Radius (기업 톤 — 거의 각진 형태) ---------- */
   --r-xs: 2px;
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 16px;
-  --r-xl: 24px;
+  --r-sm: 3px;
+  --r-md: 4px;
+  --r-lg: 6px;
+  --r-xl: 8px;
   --r-pill: 999px;
 
   /* ---------- Elevation (약~중, low-opacity) ---------- */
@@ -151,13 +156,17 @@ html[data-theme='dark'],
   --surface-alt:  #1e251a;
   --fg:           #f2f3ee;
   --fg-muted:     #b0b5a6;
-  --fg-faint:     #7d8375;
+  --fg-faint:     #878d7e;
   --line:         rgba(242, 243, 238, 0.14);
   --line-soft:    rgba(242, 243, 238, 0.08);
   --accent:       var(--brand-500);
   --accent-ink:   var(--brand-300);   /* 다크 배경 위 초록 텍스트 (대비 7:1+) */
   --accent-soft:  rgba(130, 174, 64, 0.14);
   --on-accent:    #0d1206;
+  /* 다크에서는 밝은 브랜드 그린 + 어두운 글자가 더 또렷합니다 */
+  --cta-bg:       var(--brand-500);
+  --cta-bg-hover: var(--brand-300);
+  --cta-fg:       var(--on-accent);
   --overlay:      rgba(6, 9, 4, 0.62);
   --scrim-top:    rgba(6, 9, 4, 0.78);
   --scrim-bottom: rgba(6, 9, 4, 0.35);
@@ -180,11 +189,14 @@ html[data-theme='dark'],
     --surface-alt:  #1e251a;
     --fg:           #f2f3ee;
     --fg-muted:     #b0b5a6;
-    --fg-faint:     #7d8375;
+    --fg-faint:     #878d7e;
     --line:         rgba(242, 243, 238, 0.14);
     --line-soft:    rgba(242, 243, 238, 0.08);
     --accent-ink:   var(--brand-300);
     --accent-soft:  rgba(130, 174, 64, 0.14);
+    --cta-bg:       var(--brand-500);
+    --cta-bg-hover: var(--brand-300);
+    --cta-fg:       var(--on-accent);
     --overlay:      rgba(6, 9, 4, 0.62);
     --scrim-top:    rgba(6, 9, 4, 0.78);
     --scrim-bottom: rgba(6, 9, 4, 0.35);
@@ -209,11 +221,14 @@ html[data-theme='dark'] .inverse,
   --surface-alt:  var(--n-050);
   --fg:           var(--n-900);
   --fg-muted:     var(--n-600);
-  --fg-faint:     var(--n-400);
+  --fg-faint:     var(--n-500);
   --line:         var(--n-200);
   --line-soft:    var(--n-100);
   --accent-ink:   var(--brand-800);
   --accent-soft:  var(--brand-050);
+  --cta-bg:       var(--brand-800);
+  --cta-bg-hover: var(--brand-900);
+  --cta-fg:       #ffffff;
   --glass:        rgba(255, 255, 255, 0.72);
   --glass-line:   rgba(22, 25, 15, 0.08);
   color-scheme: light;
