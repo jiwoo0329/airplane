@@ -459,37 +459,5 @@
   .pillar_item--stack .pillar_desc { grid-column: 1; }
 }
 
-/* --------------------------------------------------------------------------
-   Map — 지도 위에 걸치는 주소 카드
-   -------------------------------------------------------------------------- */
-
-.map_wrap { position: relative; }
-
-.map_card {
-  position: absolute;
-  left: clamp(1rem, 0.4rem + 2vw, 2.5rem);
-  bottom: clamp(1rem, 0.4rem + 2vw, 2.5rem);
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  max-width: 330px;
-  padding: var(--sp-5) var(--sp-6);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
-}
-
-@media (max-width: 600px) {
-  .map_card {
-    position: static;
-    max-width: none;
-    margin-top: var(--sp-4);
-    box-shadow: none;
-  }
-}
-
 /* 다크 반전 섹션의 단계 카드 — 번호를 브랜드 그린으로 */
 .promise .num_card_index { border-color: var(--line); }

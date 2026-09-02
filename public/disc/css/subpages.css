@@ -386,30 +386,6 @@
   height: 100% !important;
 }
 
-.globe_marker {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.globe_marker_dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand-300);
-  box-shadow: 0 0 0 4px rgba(168, 207, 107, 0.2);
-}
-
-.globe_hint {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.35);
-}
-
 .globe_stage_actions {
   display: flex;
   flex-wrap: wrap;
@@ -464,6 +440,75 @@
 @media (max-width: 560px) {
   .globe_stage_grid { grid-template-columns: minmax(0, 1fr); }
   .globe_info_item { max-width: none; }
+}
+
+/* 지도 — 좌: 지도 / 우: 주소 패널 */
+.map_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 0.6rem + 2.4vw, 2.5rem);
+  align-items: stretch;
+}
+
+.map_aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.map_rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  margin: 0;
+  flex: 1;
+}
+
+.map_row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.map_row:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.map_row dt {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  color: var(--fg-faint);
+}
+
+.map_row dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--fg);
+}
+
+.map_address { white-space: pre-line; }
+
+.map_row dd a { color: var(--accent-ink); font-weight: var(--fw-medium); }
+.map_row dd a:hover { text-decoration: underline; }
+
+/* 그리드에서는 행 높이에 맞춰 늘어나야 합니다.
+   aspect-ratio 를 그대로 두면 늘어난 높이에서 폭을 역산해 컬럼을 넘어갑니다. */
+.map_layout .map_frame {
+  width: 100%;
+  aspect-ratio: auto;
+  min-height: clamp(320px, 15rem + 12vw, 480px);
+}
+
+@media (max-width: 900px) {
+  .map_layout { grid-template-columns: minmax(0, 1fr); }
+  .map_layout .map_frame { min-height: 0; aspect-ratio: 4 / 3; }
 }
 
 /* 지도 */

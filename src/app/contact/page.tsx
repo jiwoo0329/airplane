@@ -1,7 +1,6 @@
 'use client'
 
-import { ArrowRight, Building2, Mail, MapPin, Phone } from 'lucide-react'
-import Link from 'next/link'
+import { ArrowUpRight, Building2, Mail, MapPin, Phone } from 'lucide-react'
 
 import CtaBand from '@/components/ui/CtaBand'
 import GridLines from '@/components/ui/GridLines'
@@ -20,6 +19,11 @@ type Step = { index: string; title: string; desc: string }
 
 const ICONS = [MapPin, Phone, Mail, Building2]
 const EMAIL = 'sel@interlinkair.com'
+
+/** 지도 앱으로 바로 여는 검색 링크 */
+const MAP_LINK =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent('서울특별시 강서구 양천로 424 데시앙플렉스')
 
 const MAP_SRC =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3162.6041904155054!2d126.84339195248286!3d37.56438815238867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357c9d051dfb5035%3A0x8cc5cac4f842631e!2z642w7Iuc7JWZ7ZSM66CJ7IqkIOyngOyLneyCsOyXheyEvO2EsA!5e0!3m2!1sko!2skr!4v1768971885375!5m2!1sko!2skr'
@@ -99,13 +103,6 @@ export default function Contact () {
             <div className='globe_stage_visual'>
               <span className='globe_glow' aria-hidden />
               <Globe className='contact_globe' />
-
-              <span className='globe_marker'>
-                <span className='globe_marker_dot' aria-hidden />
-                {t('contactPage.info.marker')}
-              </span>
-
-              <span className='globe_hint'>{t('contactPage.info.hint')}</span>
             </div>
 
             <ul className='globe_info globe_info--right'>
@@ -120,7 +117,7 @@ export default function Contact () {
               <Mail aria-hidden />
               <span className='btn_label'>{EMAIL}</span>
             </a>
-            <a href='tel:+82233 56944' className='btn btn--outline globe_stage_btn'>
+            <a href='tel:+8223356944' className='btn btn--outline globe_stage_btn'>
               <Phone aria-hidden />
               <span className='btn_label'>+82 2 335 6944</span>
             </a>
@@ -156,19 +153,12 @@ export default function Contact () {
       {/* 오시는 길 */}
       <section className='section section--subtle contact_map'>
         <div className='container'>
-          <div className='section_head section_head--split'>
-            <div className='section_head_text'>
-              <p className='eyebrow reveal'>{t('contactPage.map.eyebrow')}</p>
-              <h2 className='t-h2 reveal'>{t('contactPage.map.title')}</h2>
-            </div>
-
-            <Link href='/about-us' className='link_arrow reveal'>
-              {t('nav.about')}
-              <ArrowRight aria-hidden />
-            </Link>
+          <div className='section_head'>
+            <p className='eyebrow reveal'>{t('contactPage.map.eyebrow')}</p>
+            <h2 className='t-h2 reveal'>{t('contactPage.map.title')}</h2>
           </div>
 
-          <div className='map_wrap reveal'>
+          <div className='map_layout reveal'>
             <div className='map_frame'>
               <iframe
                 src={MAP_SRC}
@@ -179,10 +169,36 @@ export default function Contact () {
               />
             </div>
 
-            <div className='map_card'>
-              <span className='overlap_card_value'>{t('contactPage.info.items.0.label')}</span>
-              <span className='overlap_card_label'>{t('contactPage.map.lead')}</span>
-            </div>
+            <aside className='map_aside'>
+              <dl className='map_rows'>
+                <div className='map_row'>
+                  <dt>{t('contactPage.map.addressLabel')}</dt>
+                  <dd className='map_address'>{t('contactPage.map.addressValue')}</dd>
+                </div>
+                <div className='map_row'>
+                  <dt>{t('footer.email')}</dt>
+                  <dd>
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                  </dd>
+                </div>
+                <div className='map_row'>
+                  <dt>{t('contactPage.info.items.1.title')}</dt>
+                  <dd>
+                    <a href='tel:+8223356944'>+82 2 335 6944</a>
+                  </dd>
+                </div>
+              </dl>
+
+              <a
+                href={MAP_LINK}
+                target='_blank'
+                rel='noreferrer'
+                className='btn btn--outline btn--block'
+              >
+                <span className='btn_label'>{t('contactPage.map.open')}</span>
+                <ArrowUpRight aria-hidden />
+              </a>
+            </aside>
           </div>
         </div>
       </section>

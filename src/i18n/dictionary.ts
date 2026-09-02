@@ -388,11 +388,9 @@ const ko = {
     },
 
     info: {
-      eyebrow: 'Get in touch',
+      eyebrow: 'Talk to us',
       title: '연락처',
       lead: '서울 본사와 24시간 운영 센터가 문의를 받습니다.',
-      hint: '드래그해서 돌려보세요',
-      marker: '서울 · 37.5665° N 126.9780° E',
       items: [
         {
           label: 'Headquarters',
@@ -431,7 +429,10 @@ const ko = {
     map: {
       eyebrow: 'Location',
       title: '오시는 길',
-      lead: '서울 강서구 양천로 424 데시앙플렉스 718호'
+      lead: '서울 강서구 양천로 424 데시앙플렉스 718호',
+      addressLabel: '주소',
+      addressValue: '서울특별시 강서구 양천로 424\n데시앙플렉스 718호',
+      open: '지도 앱에서 열기'
     }
   }
 } as const
@@ -818,11 +819,9 @@ const en = {
     },
 
     info: {
-      eyebrow: 'Get in touch',
+      eyebrow: 'Talk to us',
       title: 'Contact details',
       lead: 'Our Seoul headquarters and 24/7 operations centre take your request.',
-      hint: 'Drag to rotate',
-      marker: 'Seoul · 37.5665° N 126.9780° E',
       items: [
         {
           label: 'Headquarters',
@@ -864,7 +863,10 @@ const en = {
     map: {
       eyebrow: 'Location',
       title: 'How to find us',
-      lead: '718, Desian Flex Building, 424, Yangcheon-ro, Gangseo-gu, Seoul'
+      lead: '718, Desian Flex Building, 424, Yangcheon-ro, Gangseo-gu, Seoul',
+      addressLabel: 'Address',
+      addressValue: '718, Desian Flex Building, 424, Yangcheon-ro\nGangseo-gu, Seoul, Rep. of Korea',
+      open: 'Open in Maps'
     }
   }
 } as const
