@@ -4,8 +4,12 @@ import Image from 'next/image'
 import { Check } from 'lucide-react'
 
 import CtaBand from '@/components/ui/CtaBand'
+import GridLines from '@/components/ui/GridLines'
+import ImageDivider from '@/components/ui/ImageDivider'
 import Marquee from '@/components/ui/Marquee'
 import PageHero from '@/components/ui/PageHero'
+import QuoteBand from '@/components/ui/QuoteBand'
+import StatBand from '@/components/ui/StatBand'
 import { useI18n } from '@/i18n/LocaleProvider'
 
 type HandlingSection = {
@@ -17,10 +21,13 @@ type HandlingSection = {
   items: readonly string[]
 }
 
+type Highlight = { index: string; title: string; desc: string }
+
 export default function Handling () {
   const { t, tList } = useI18n()
 
   const sections = tList<HandlingSection>('handlingPage.sections.items')
+  const highlights = tList<Highlight>('handlingPage.highlights.items')
 
   return (
     <div className='sub_page handling_page'>
@@ -30,7 +37,32 @@ export default function Handling () {
         crumbKey='nav.handling'
       />
 
-      <section className='section feature_blocks'>
+      {/* 맡기실 때 — 카드 3장 */}
+      <section className='section highlights has_grid'>
+        <GridLines columns={3} />
+
+        <div className='container'>
+          <div className='section_head'>
+            <p className='eyebrow reveal'>{t('handlingPage.highlights.eyebrow')}</p>
+            <h2 className='t-h2 reveal'>{t('handlingPage.highlights.title')}</h2>
+          </div>
+
+          <ul className='num_cards num_cards--3'>
+            {highlights.map(item => (
+              <li className='num_card accent_top reveal_item' key={item.index}>
+                <span className='num_card_index'>{item.index}</span>
+                <h3 className='num_card_title'>{item.title}</h3>
+                <p className='num_card_desc'>{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <StatBand base='about.stats' image='/disc/images/bg_window.jpg' />
+
+      {/* 지상에서 필요한 모든 것 */}
+      <section className='section section--subtle feature_blocks'>
         <div className='container'>
           <div className='section_head'>
             <p className='eyebrow reveal'>{t('handlingPage.sections.eyebrow')}</p>
@@ -41,6 +73,7 @@ export default function Handling () {
             {sections.map(section => (
               <article className='feature_row reveal_item' key={section.index}>
                 <div className='feature_media media_frame'>
+                  <span className='feature_tag'>{section.titleSub}</span>
                   <Image
                     src={section.image}
                     alt=''
@@ -73,9 +106,17 @@ export default function Handling () {
         </div>
       </section>
 
+      <QuoteBand base='handlingPage.quote' />
+
+      <ImageDivider
+        image='/disc/images/bg_fuel-services.jpg'
+        left={t('handlingPage.hero.eyebrow')}
+        right={t('brand.name')}
+      />
+
       <Marquee />
 
-      <CtaBand image='/disc/images/bg_fuel-services.jpg' />
+      <CtaBand image='/disc/images/services_bg02.jpg' />
     </div>
   )
 }

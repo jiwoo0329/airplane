@@ -2,8 +2,10 @@
 
 import { Building2, Mail, MapPin, Phone } from 'lucide-react'
 
+import CtaBand from '@/components/ui/CtaBand'
 import GridLines from '@/components/ui/GridLines'
 import PageHero from '@/components/ui/PageHero'
+import QuoteBand from '@/components/ui/QuoteBand'
 import { useI18n } from '@/i18n/LocaleProvider'
 
 import Globe from './_components/Globe'
@@ -13,6 +15,8 @@ type InfoItem = {
   title: string
   lines: readonly string[]
 }
+
+type Step = { index: string; title: string; desc: string }
 
 const ICONS = [MapPin, Phone, Mail, Building2]
 
@@ -39,6 +43,7 @@ export default function Contact () {
   const { t, tList } = useI18n()
 
   const items = tList<InfoItem>('contactPage.info.items')
+  const steps = tList<Step>('contactPage.promise.items')
 
   return (
     <div className='sub_page contact_page'>
@@ -49,7 +54,9 @@ export default function Contact () {
       />
 
       {/* 연락처 + 지구본 */}
-      <section className='section contact_info'>
+      <section className='section contact_info has_grid'>
+        <GridLines columns={4} />
+
         <div className='container'>
           <div className='section_head'>
             <p className='eyebrow reveal'>{t('contactPage.info.eyebrow')}</p>
@@ -85,6 +92,29 @@ export default function Contact () {
         </div>
       </section>
 
+      {/* 문의 처리 흐름 — 다크 반전 */}
+      <section className='section promise inverse'>
+        <div className='container'>
+          <div className='section_head section_head--split'>
+            <div className='section_head_text'>
+              <p className='eyebrow reveal'>{t('contactPage.promise.eyebrow')}</p>
+              <h2 className='t-h2 reveal'>{t('contactPage.promise.title')}</h2>
+            </div>
+            <p className='t-body reveal'>{t('contactPage.promise.lead')}</p>
+          </div>
+
+          <ol className='num_cards num_cards--3 step_list'>
+            {steps.map(step => (
+              <li className='num_card accent_top reveal_item' key={step.index}>
+                <span className='num_card_index'>{step.index}</span>
+                <h3 className='num_card_title'>{step.title}</h3>
+                <p className='num_card_desc'>{step.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* 오시는 길 */}
       <section className='section section--subtle contact_map has_grid'>
         <GridLines columns={4} />
@@ -98,17 +128,32 @@ export default function Contact () {
             <p className='t-body reveal'>{t('contactPage.map.lead')}</p>
           </div>
 
-          <div className='map_frame reveal'>
-            <iframe
-              src={MAP_SRC}
-              title={t('contactPage.map.title')}
-              allowFullScreen
-              loading='lazy'
-              referrerPolicy='no-referrer-when-downgrade'
-            />
+          <div className='map_wrap reveal'>
+            <div className='map_frame'>
+              <iframe
+                src={MAP_SRC}
+                title={t('contactPage.map.title')}
+                allowFullScreen
+                loading='lazy'
+                referrerPolicy='no-referrer-when-downgrade'
+              />
+            </div>
+
+            <div className='map_card'>
+              <span className='overlap_card_value'>{t('contactPage.info.items.0.label')}</span>
+              <span className='overlap_card_label'>
+                {t('contactPage.info.items.0.lines.0')}
+                <br />
+                {t('contactPage.info.items.0.lines.1')}
+              </span>
+            </div>
           </div>
         </div>
       </section>
+
+      <QuoteBand base='handlingPage.quote' />
+
+      <CtaBand image='/disc/images/bg_city.jpg' />
     </div>
   )
 }

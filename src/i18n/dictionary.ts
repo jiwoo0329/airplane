@@ -238,6 +238,28 @@ const ko = {
       ]
     },
 
+    stats: {
+      eyebrow: 'At a glance',
+      title: '확인 가능한 사실',
+      items: [
+        { value: 'Seoul', label: '본사 및 24시간 운영 센터' },
+        { value: '2000', label: '화물 운송 사업 시작' },
+        { value: 'Korea', label: '전국 공항 지상조업 대응' },
+        { value: 'GSA', label: '러시아 항공사 여객 · 화물 총판' }
+      ]
+    },
+
+    quote: {
+      text: '모든 항공편과 항공기, 승무원은 같은 기준의 서비스를 받습니다.',
+      source: 'INTERLINK AVIA'
+    },
+
+    gallery: {
+      eyebrow: 'On the ground',
+      title: '현장에서',
+      lead: '공항 운영 · 안전 · 품질 기준에 맞춰 교육받은 인력이 매 편성을 담당합니다.'
+    },
+
     company: {
       eyebrow: 'Company',
       title: '회사 정보',
@@ -289,6 +311,23 @@ const ko = {
       ]
     },
 
+    advantages: {
+      eyebrow: 'Advantages',
+      title: '전세 화물 운송의 강점',
+      lead: '정기편으로 해결되지 않는 조건을 전세편이 대신합니다.',
+      items: [
+        { index: '01', title: '긴급성', desc: '일정에 쫓기는 화물을 정기편 스케줄과 무관하게 띄웁니다.' },
+        { index: '02', title: '안전성', desc: '국제 안전 기준이 요구하는 방식으로 특수 화물을 운송합니다.' },
+        { index: '03', title: '시간 절약', desc: '경유와 환적 없이 목적지까지 직접 연결합니다.' },
+        { index: '04', title: '노선 유연성', desc: '정기편 시간표에 없는 공항까지 운송할 수 있습니다.' }
+      ]
+    },
+
+    quote: {
+      text: '빠른 판단이 필요한 상황에서, 전세 화물기가 답이 됩니다.',
+      source: 'INTERLINK AVIA'
+    },
+
     cargo: {
       eyebrow: 'Cargo we handle',
       title: '취급 화물',
@@ -302,6 +341,21 @@ const ko = {
       eyebrow: 'Aircraft Handling',
       title: '이륙 전부터 착륙 이후까지',
       lead: '운항 허가, 지상조업, 급유 — 여정의 모든 요소를 단일 창구로 조율합니다.'
+    },
+
+    highlights: {
+      eyebrow: 'How we work',
+      title: '지상조업을 맡기실 때',
+      items: [
+        { index: '01', title: '단일 창구', desc: '허가 · 조업 · 급유를 한 담당자가 이어서 처리합니다.' },
+        { index: '02', title: '24시간 운영', desc: '서울 운영 센터가 시간대와 무관하게 대응합니다.' },
+        { index: '03', title: '전국 대응', desc: '한국 내 공항 어디에서든 같은 기준으로 조업합니다.' }
+      ]
+    },
+
+    quote: {
+      text: '계획 수립부터 이륙과 착륙, 그 이후까지 이어서 맡습니다.',
+      source: 'INTERLINK AVIA'
     },
 
     sections: {
@@ -370,6 +424,17 @@ const ko = {
           title: '운영',
           lines: ['서울 본사 · 24시간 운영 센터']
         }
+      ]
+    },
+
+    promise: {
+      eyebrow: 'Response',
+      title: '문의는 운영 센터로 바로 전달됩니다',
+      lead: '노선과 일정, 화물 정보를 함께 보내주시면 검토 결과를 정리해 회신드립니다.',
+      items: [
+        { index: '01', title: '접수', desc: '이메일 또는 전화로 요청을 받습니다.' },
+        { index: '02', title: '검토', desc: '노선 · 기종 · 허가 요건을 함께 확인합니다.' },
+        { index: '03', title: '회신', desc: '가능한 방법과 조건을 정리해 전달합니다.' }
       ]
     },
 
@@ -603,6 +668,28 @@ const en = {
       ]
     },
 
+    stats: {
+      eyebrow: 'At a glance',
+      title: 'What can be verified',
+      items: [
+        { value: 'Seoul', label: 'Headquarters & 24/7 operations centre' },
+        { value: '2000', label: 'Serving the cargo market since' },
+        { value: 'Korea', label: 'Ground handling coverage nationwide' },
+        { value: 'GSA', label: 'Passenger & cargo sales for Russian carriers' }
+      ]
+    },
+
+    quote: {
+      text: 'Every flight, aircraft and crew receives the same standard of service.',
+      source: 'INTERLINK AVIA'
+    },
+
+    gallery: {
+      eyebrow: 'On the ground',
+      title: 'In the field',
+      lead: 'Staff trained to airport operational, safety and quality standards handle every movement.'
+    },
+
     company: {
       eyebrow: 'Company',
       title: 'Company details',
@@ -657,6 +744,23 @@ const en = {
       ]
     },
 
+    advantages: {
+      eyebrow: 'Advantages',
+      title: 'What a cargo charter gives you',
+      lead: 'A charter covers the conditions a scheduled service cannot.',
+      items: [
+        { index: '01', title: 'Urgency', desc: 'Cargo under time pressure flies independently of scheduled timetables.' },
+        { index: '02', title: 'Safety', desc: 'Special loads travel the way international safety requirements demand.' },
+        { index: '03', title: 'Time saving', desc: 'Direct to destination, without transit stops or transhipment.' },
+        { index: '04', title: 'Route flexibility', desc: 'Delivery to airports that scheduled timetables do not serve.' }
+      ]
+    },
+
+    quote: {
+      text: 'When the situation calls for a fast decision, a cargo charter is the answer.',
+      source: 'INTERLINK AVIA'
+    },
+
     cargo: {
       eyebrow: 'Cargo we handle',
       title: 'Cargo types',
@@ -677,6 +781,21 @@ const en = {
       eyebrow: 'Aircraft Handling',
       title: 'From before take-off to after landing',
       lead: 'Permits, ground handling and fuel — every element coordinated through one point of contact.'
+    },
+
+    highlights: {
+      eyebrow: 'How we work',
+      title: 'When you hand us the ground',
+      items: [
+        { index: '01', title: 'One point of contact', desc: 'Permits, handling and fuel stay with the same coordinator.' },
+        { index: '02', title: '24/7 operations', desc: 'Our Seoul operations centre responds regardless of time zone.' },
+        { index: '03', title: 'Nationwide', desc: 'The same standard at any airport in Korea.' }
+      ]
+    },
+
+    quote: {
+      text: 'From planning to take-off, landing and beyond — handled without a handover.',
+      source: 'INTERLINK AVIA'
     },
 
     sections: {
@@ -748,6 +867,17 @@ const en = {
           title: 'Operations',
           lines: ['Seoul headquarters and 24/7 operations centre']
         }
+      ]
+    },
+
+    promise: {
+      eyebrow: 'Response',
+      title: 'Your request reaches the operations centre directly',
+      lead: 'Send the route, the schedule and the cargo details, and we will come back with what we find.',
+      items: [
+        { index: '01', title: 'Received', desc: 'We take the request by email or phone.' },
+        { index: '02', title: 'Reviewed', desc: 'We check the route, the aircraft type and the permit requirements.' },
+        { index: '03', title: 'Answered', desc: 'We come back with the options and the terms available.' }
       ]
     },
 

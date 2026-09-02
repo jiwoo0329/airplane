@@ -1,0 +1,495 @@
+/* ==========================================================================
+   INTERLINK AVIA — Blocks
+   서브 페이지의 섹션 타입. 텍스트만 이어지지 않도록 리듬을 만드는 단위들.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Overlap intro — 텍스트 + 이미지, 이미지 위에 지표 카드가 겹칩니다
+   -------------------------------------------------------------------------- */
+
+.overlap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+}
+
+.overlap_text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.overlap_lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.4;
+  letter-spacing: var(--ls-tight);
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+.overlap_body {
+  font-size: clamp(0.9375rem, 0.9rem + 0.19vw, 1.0625rem);
+  line-height: 1.72;
+  color: var(--fg-muted);
+  max-width: 46ch;
+}
+
+.overlap_visual {
+  position: relative;
+  isolation: isolate;
+}
+
+.overlap_media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+/* 이미지 모서리에 걸치는 카드 */
+.overlap_card {
+  position: absolute;
+  left: clamp(-2.5rem, -1rem - 2vw, -1rem);
+  bottom: clamp(-1.75rem, -1rem - 1.5vw, -1rem);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 230px;
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.overlap_card_value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-tight);
+  color: var(--accent-ink);
+}
+
+.overlap_card_label {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 900px) {
+  .overlap { grid-template-columns: minmax(0, 1fr); }
+  .overlap_card { left: var(--sp-4); bottom: calc(-1 * var(--sp-6)); }
+  .overlap_visual { margin-bottom: var(--sp-8); }
+}
+
+/* --------------------------------------------------------------------------
+   Stat band — 어두운 이미지 위 지표 띠
+   -------------------------------------------------------------------------- */
+
+.stat_band {
+  position: relative;
+  padding-block: clamp(4rem, 3rem + 4vw, 7rem);
+  overflow: hidden;
+  background: var(--n-950);
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.stat_band_bg { position: absolute; inset: 0; z-index: -1; }
+
+.stat_band_scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(6, 9, 4, 0.86) 0%, rgba(6, 9, 4, 0.92) 100%);
+}
+
+.stat_band .eyebrow { color: var(--brand-300); }
+.stat_band h2 { color: #ffffff; }
+
+.stat_band .section_head:not(.section_head--split)::after { background: var(--brand-300); }
+
+.stat_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  border-block: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stat_cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem) clamp(1rem, 0.7rem + 1vw, 1.75rem);
+  background: rgba(6, 9, 4, 0.55);
+}
+
+.stat_value {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-tight);
+  color: var(--brand-300);
+}
+
+.stat_label {
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 900px) { .stat_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .stat_grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* --------------------------------------------------------------------------
+   Sticky aside — 왼쪽 고정 제목 + 오른쪽 스크롤 목록
+   -------------------------------------------------------------------------- */
+
+.aside_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+  align-items: start;
+}
+
+.aside_head {
+  position: sticky;
+  top: calc(var(--header-h) + var(--sp-10));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.aside_head_media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-top: var(--sp-4);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+@media (max-width: 1024px) {
+  .aside_layout { grid-template-columns: minmax(0, 1fr); }
+  .aside_head { position: static; }
+  .aside_head_media { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Icon cards — 번호가 붙은 카드 그리드
+   -------------------------------------------------------------------------- */
+
+.num_cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 0.6rem + 1.6vw, 1.75rem);
+}
+
+.num_cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.num_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+
+.num_card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.num_card_index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.num_card_title {
+  font-size: var(--fs-h4);
+  line-height: 1.3;
+  color: var(--fg);
+}
+
+.num_card_desc {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--fg-muted);
+}
+
+@media (max-width: 1024px) {
+  .num_cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .num_cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .num_cards,
+  .num_cards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .num_cards,
+  .num_cards--3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   Pull quote — 어두운 인용 밴드
+   -------------------------------------------------------------------------- */
+
+.quote_band {
+  position: relative;
+  padding-block: clamp(3.5rem, 2.6rem + 3.6vw, 6rem);
+  background: var(--brand-900);
+  color: #ffffff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.quote_inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  max-width: 900px;
+}
+
+.quote_mark {
+  width: 40px;
+  height: 40px;
+  color: var(--brand-300);
+  opacity: 0.9;
+}
+
+.quote_mark svg { width: 100%; height: 100%; }
+
+.quote_text {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.05rem + 1.5vw, 2.25rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.45;
+  letter-spacing: var(--ls-tight);
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.quote_source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.quote_source::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--brand-300);
+}
+
+/* 배경 동심원 */
+.quote_rings {
+  z-index: -1;
+  right: -8%;
+  top: 50%;
+  width: min(30rem, 40%);
+  transform: translateY(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   Collage — 비대칭 이미지 3장
+   -------------------------------------------------------------------------- */
+
+.collage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: clamp(80px, 8vw, 130px);
+  gap: clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem);
+}
+
+.collage_item {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.collage_item img { transition: transform var(--dur-xslow) var(--ease-out); }
+.collage_item:hover img { transform: scale(1.04); }
+
+.collage_item:nth-child(1) { grid-column: span 7; grid-row: span 3; }
+.collage_item:nth-child(2) { grid-column: span 5; grid-row: span 2; }
+.collage_item:nth-child(3) { grid-column: span 5; grid-row: span 1; }
+
+.collage_caption {
+  position: absolute;
+  left: var(--sp-4);
+  bottom: var(--sp-4);
+  z-index: 1;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-xs);
+  background: rgba(6, 9, 4, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .collage { grid-auto-rows: clamp(70px, 14vw, 110px); }
+  .collage_item:nth-child(1) { grid-column: span 12; grid-row: span 3; }
+  .collage_item:nth-child(2) { grid-column: span 7; grid-row: span 2; }
+  .collage_item:nth-child(3) { grid-column: span 5; grid-row: span 2; }
+}
+
+/* --------------------------------------------------------------------------
+   Image divider — 섹션 사이 풀블리드 이미지 띠
+   -------------------------------------------------------------------------- */
+
+.image_divider {
+  position: relative;
+  height: clamp(220px, 16rem + 8vw, 400px);
+  overflow: hidden;
+  background: var(--n-950);
+}
+
+.image_divider img { width: 100%; height: 100%; object-fit: cover; }
+
+.image_divider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(6, 9, 4, 0.45), rgba(6, 9, 4, 0.62));
+}
+
+.image_divider_label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   Feature row 보강 — 이미지 위 캡션 태그
+   -------------------------------------------------------------------------- */
+
+.feature_tag {
+  position: absolute;
+  left: var(--sp-4);
+  top: var(--sp-4);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-xs);
+  background: rgba(6, 9, 4, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.feature_tag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--brand-300);
+  transform: rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   Pillar — 좁은 단에서 쓰는 세로 배치 변형
+   -------------------------------------------------------------------------- */
+
+.pillar_item--stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+
+.pillar_item--stack .pillar_titles { gap: var(--sp-1); }
+
+.pillar_item--stack .pillar_index {
+  padding-top: 0;
+  margin-bottom: var(--sp-2);
+}
+
+.pillar_item--stack .pillar_desc { max-width: none; }
+
+@media (max-width: 900px) {
+  .pillar_item--stack .pillar_desc { grid-column: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Map — 지도 위에 걸치는 주소 카드
+   -------------------------------------------------------------------------- */
+
+.map_wrap { position: relative; }
+
+.map_card {
+  position: absolute;
+  left: clamp(1rem, 0.4rem + 2vw, 2.5rem);
+  bottom: clamp(1rem, 0.4rem + 2vw, 2.5rem);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  max-width: 330px;
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 600px) {
+  .map_card {
+    position: static;
+    max-width: none;
+    margin-top: var(--sp-4);
+    box-shadow: none;
+  }
+}
+
+/* 다크 반전 섹션의 단계 카드 — 번호를 브랜드 그린으로 */
+.promise .num_card_index { border-color: var(--line); }

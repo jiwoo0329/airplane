@@ -5,8 +5,10 @@ import { Check } from 'lucide-react'
 
 import CtaBand from '@/components/ui/CtaBand'
 import GridLines from '@/components/ui/GridLines'
+import ImageDivider from '@/components/ui/ImageDivider'
 import Marquee from '@/components/ui/Marquee'
 import PageHero from '@/components/ui/PageHero'
+import QuoteBand from '@/components/ui/QuoteBand'
 import { useI18n } from '@/i18n/LocaleProvider'
 
 type Block = {
@@ -17,10 +19,13 @@ type Block = {
   image: string
 }
 
+type Advantage = { index: string; title: string; desc: string }
+
 export default function Services () {
   const { t, tList } = useI18n()
 
   const blocks = tList<Block>('servicesPage.blocks.items')
+  const advantages = tList<Advantage>('servicesPage.advantages.items')
   const cargo = tList<string>('servicesPage.cargo.items')
 
   return (
@@ -32,19 +37,68 @@ export default function Services () {
       />
 
       {/* 전세기가 답이 되는 상황 */}
-      <section className='section intro_block'>
-        <div className='container'>
-          <p className='eyebrow reveal'>{t('servicesPage.intro.eyebrow')}</p>
+      <section className='section intro_block has_grid'>
+        <GridLines columns={4} />
 
-          <div className='intro_grid'>
-            <p className='intro_lead reveal'>{t('servicesPage.intro.lead')}</p>
-            <p className='intro_body reveal'>{t('servicesPage.intro.body')}</p>
+        <div className='container'>
+          <div className='overlap'>
+            <div className='overlap_text reveal'>
+              <p className='eyebrow'>{t('servicesPage.intro.eyebrow')}</p>
+              <p className='overlap_lead'>{t('servicesPage.intro.lead')}</p>
+              <p className='overlap_body'>{t('servicesPage.intro.body')}</p>
+            </div>
+
+            <div className='overlap_visual reveal'>
+              <div className='overlap_media media_frame'>
+                <Image
+                  src='/disc/images/services_bg02.jpg'
+                  alt=''
+                  fill
+                  sizes='(max-width: 900px) 100vw, 50vw'
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
+
+              <div className='overlap_card'>
+                <span className='overlap_card_value'>{t('about.stats.items.1.value')}</span>
+                <span className='overlap_card_label'>{t('about.stats.items.1.label')}</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* 전세 운항의 강점 */}
+      <section className='section section--subtle advantages'>
+        <div className='container'>
+          <div className='section_head section_head--split'>
+            <div className='section_head_text'>
+              <p className='eyebrow reveal'>{t('servicesPage.advantages.eyebrow')}</p>
+              <h2 className='t-h2 reveal'>{t('servicesPage.advantages.title')}</h2>
+            </div>
+            <p className='t-body reveal'>{t('servicesPage.advantages.lead')}</p>
+          </div>
+
+          <ul className='num_cards'>
+            {advantages.map(item => (
+              <li className='num_card accent_top reveal_item' key={item.index}>
+                <span className='num_card_index'>{item.index}</span>
+                <h3 className='num_card_title'>{item.title}</h3>
+                <p className='num_card_desc'>{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <ImageDivider
+        image='/disc/images/bg_connectsWorld.jpg'
+        left={t('servicesPage.hero.eyebrow')}
+        right={t('brand.name')}
+      />
+
       {/* 이미지 + 텍스트 교차 블록 */}
-      <section className='section section--subtle feature_blocks'>
+      <section className='section feature_blocks'>
         <div className='container'>
           <div className='section_head'>
             <p className='eyebrow reveal'>{t('servicesPage.blocks.eyebrow')}</p>
@@ -55,6 +109,7 @@ export default function Services () {
             {blocks.map(block => (
               <article className='feature_row reveal_item' key={block.index}>
                 <div className='feature_media media_frame'>
+                  <span className='feature_tag'>{block.titleSub}</span>
                   <Image
                     src={block.image}
                     alt=''
@@ -76,16 +131,16 @@ export default function Services () {
         </div>
       </section>
 
-      {/* 취급 화물 */}
-      <Marquee />
+      <QuoteBand base='servicesPage.quote' />
 
-      <section className='section cargo has_grid'>
-        <GridLines columns={3} />
-
+      {/* 취급 화물 — 다크 반전 */}
+      <section className='section cargo inverse'>
         <div className='container'>
-          <div className='section_head'>
-            <p className='eyebrow reveal'>{t('servicesPage.cargo.eyebrow')}</p>
-            <h2 className='t-h2 reveal'>{t('servicesPage.cargo.title')}</h2>
+          <div className='section_head section_head--split'>
+            <div className='section_head_text'>
+              <p className='eyebrow reveal'>{t('servicesPage.cargo.eyebrow')}</p>
+              <h2 className='t-h2 reveal'>{t('servicesPage.cargo.title')}</h2>
+            </div>
             <p className='t-body reveal'>{t('servicesPage.cargo.lead')}</p>
           </div>
 
@@ -100,7 +155,9 @@ export default function Services () {
         </div>
       </section>
 
-      <CtaBand image='/disc/images/services_bg02.jpg' />
+      <Marquee />
+
+      <CtaBand image='/disc/images/bg_window.jpg' />
     </div>
   )
 }
