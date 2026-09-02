@@ -1,257 +1,193 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Flip } from 'gsap/Flip'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
-gsap.registerPlugin(Flip)
+
+const stats = [] // Removed for layout updates
+
+const marqueeImages = [
+  'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1579047285144-8664150b0754?auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1616053331458-154a4c7e6c98?auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1483304528321-06a64e8e11f3?auto=format&fit=crop&q=80'
+]
+
+
+const values = [
+  { num: '01', title: 'Uncompromising Safety', desc: 'Every operation meets the highest international aviation safety standards, ensuring every flight is managed with absolute precision and care.' },
+  { num: '02', title: 'Trusted Expertise', desc: 'With over two decades of experience, our team of specialists provides unmatched knowledge in air charter, ground handling, and flight support.' },
+  { num: '03', title: 'Global Reach', desc: 'Headquartered in Seoul with a robust global network, we deliver seamless aviation services across 15+ countries worldwide.' },
+  { num: '04', title: 'Client Excellence', desc: 'Every client receives VIP-level attention — from private jets to cargo freighters — with a single point of contact and 24/7 support.' },
+]
+
+const history = [
+  { year: '2000', text: 'INTERLINK AVIA founded — entering the premium aviation market.' },
+  { year: '2005', text: 'Expanded into global GSA services for international commercial operators.' },
+  { year: '2012', text: 'Established 24/7 operations center in Seoul, enhancing real-time support.' },
+  { year: '2018', text: 'Extended handling network to 15+ countries across Asia, Europe, and Middle East.' },
+  { year: '2024', text: 'Celebrating 24 years of trusted aviation excellence and global expansion.' },
+]
 
 export default function AboutUs() {
   const mainRef = useRef<HTMLDivElement>(null)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const ctx = gsap.context(() => {
-      const bannerTl = gsap.timeline({ delay: 0.2 });
-
-      // Sub visual title animation
-      bannerTl.to('.sub_visual h3', {
-        opacity: 1,
-        y: 0,
-        duration: 1.2,
-        ease: 'power3.out',
-      })
-      .to('.sub_visual p', {
-        opacity: 1,
-        y: 0,
-        duration: 1.0,
-        ease: 'power3.out',
-      }, "-=0.8")
-
-       // Sub visual background animation
-       gsap.fromTo('.sub_visual_bg', 
-        { scale: 1.2 },
-        { scale: 1, duration: 2.5, ease: 'power2.out' }
+      const tl = gsap.timeline()
+      
+      tl.fromTo('.premium_hero_bg',
+        { scale: 1.15, filter: 'blur(10px)' },
+        { scale: 1, filter: 'blur(0px)', duration: 2.5, ease: 'power3.out' }
+      )
+      .fromTo('.premium_badge',
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' }, '-=1.5'
+      )
+      .fromTo('.premium_title',
+        { opacity: 0, y: 50, rotateX: 20 },
+        { opacity: 1, y: 0, rotateX: 0, duration: 1.5, ease: 'expo.out' }, '-=1.2'
       )
 
-      // 배경 확대 애니메이션
-      ScrollTrigger.create({
-        trigger: '.bg_top',
-        start: 'bottom bottom',
-        end: 'center center',
-        markers: true,
-        scrub: true,
-        animation: gsap.fromTo('.bg_top', { maxWidth: '100%' }, { maxWidth: '120rem' }),
+      gsap.to('.premium_hero_bg', {
+        yPercent: 30,
+        ease: 'none',
+        scrollTrigger: { trigger: '.premium_hero', start: 'top top', end: 'bottom top', scrub: true }
       })
 
-      // intro_txt 요소 선택
-      const intro = document.querySelector('.intro_txt') as HTMLElement | null
-      if (!intro) return
+      // Removed Stats Expand
 
-      /**
-       * 재귀적으로 노드를 순회하면서 텍스트 노드만 단어별로 <span class="word">로 감싼다.
-       * 기존 요소의 태그와 속성(.primary-clr 등)은 그대로 유지되며,
-       * 그 내부의 텍스트도 동일하게 처리된다.
-       */
-      function wrapWordsPreserveTags(node: Node): Node {
-        const fragment = document.createDocumentFragment()
+      // Vision Strip
+      gsap.fromTo('.vision_trigger .premium_section_title', 
+        { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, scrollTrigger: { trigger: '.vision_trigger', start: 'top 80%' } }
+      )
 
-        node.childNodes.forEach((child) => {
-          if (child.nodeType === Node.TEXT_NODE) {
-            // 텍스트 노드: 공백을 기준으로 단어 분리하면서 원래 공백 형태 유지
-            const text = child.textContent || ''
-            // split but keep spaces: use regex to capture words and spaces
-            // 이 방식은 연속된 공백도 유지합니다.
-            const parts = text.match(/\S+\s*|\s+/g) || []
-
-            parts.forEach((part) => {
-              // 공백(스페이스만 있는 경우)은 TextNode로 그대로 추가
-              if (/^\s+$/.test(part)) {
-                fragment.appendChild(document.createTextNode(part))
-              } else {
-                // 단어(뒤에 공백이 붙어있을 수 있음)를 분리해서 word span으로 만들자
-                // 예: "Hello " -> wordText="Hello", trailing=" " 처리
-                const m = part.match(/^(\S+)(\s*)$/)
-                if (m) {
-                  const wordText = m[1]
-                  const trailing = m[2] || ''
-
-                  const span = document.createElement('span')
-                  span.className = 'word'
-                  span.textContent = wordText
-                  fragment.appendChild(span)
-
-                  if (trailing) fragment.appendChild(document.createTextNode(trailing))
-                } else {
-                  // 안전 fallback
-                  const span = document.createElement('span')
-                  span.className = 'word'
-                  span.textContent = part
-                  fragment.appendChild(span)
-                }
-              }
-            })
-          } else if (child.nodeType === Node.ELEMENT_NODE) {
-            // Element 노드: 태그와 속성(예: class)을 복제하고,
-            // 그 안의 children은 재귀적으로 처리하여 append
-            const el = child as HTMLElement
-            const cloned = document.createElement(el.tagName.toLowerCase())
-
-            // 복제속성 복사
-            for (let i = 0; i < el.attributes.length; i++) {
-              const attr = el.attributes[i]
-              cloned.setAttribute(attr.name, attr.value)
-            }
-
-            // 재귀 처리한 자식들을 cloned에 붙임
-            const processedChildFragment = wrapWordsPreserveTags(el)
-            cloned.appendChild(processedChildFragment)
-            fragment.appendChild(cloned)
-          } else {
-            // 기타 노드는 그대로 복사
-            fragment.appendChild(child.cloneNode(true))
-          }
+      // Value Cards Stagger
+      gsap.utils.toArray<HTMLElement>('.bento_item').forEach((el) => {
+        gsap.fromTo(el, { opacity: 0, y: 50 }, {
+          opacity: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' }
         })
-
-        return fragment
-      }
-
-      // 원본 내용을 보존하고, 처리한 fragment로 교체
-      const processed = wrapWordsPreserveTags(intro)
-      // 빈 상태로 만들고 추가
-      intro.innerHTML = ''
-      intro.appendChild(processed)
-
-      // GSAP 애니메이션 — 단어(.word) 대상
-      const wordElements = intro.querySelectorAll('.word')
-      const tl = gsap.timeline({ paused: true })
-      tl.from(wordElements, {
-        opacity: 0,
-        x: '1em',
-        duration: 0.6,
-        ease: 'power2.out',
-        stagger: { amount: 0.3 },
       })
 
-      // ScrollTrigger 연결
-      ScrollTrigger.create({
-        trigger: intro,
-        start: 'top 80%',
-        markers: true,
-        onEnter: () => tl.play(),
-        onLeaveBack: () => {
-          tl.progress(0)
-          tl.pause()
-        },
-      })
-
-
-
-
-      const cards = gsap.utils.toArray<HTMLElement>('.card_list .card')
-
-      cards.forEach((card, i) => {
-        const fromX = i % 2 === 0 ? -100 : 100
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse',
-          },
-        })
-        tl.from(card, {
-          opacity: 0,
-          x: fromX,
-          duration: 2,
-          ease: 'power3.out',
+      // Timeline
+      gsap.utils.toArray<HTMLElement>('.p_timeline_item').forEach((el, i) => {
+        gsap.fromTo(el, { opacity: 0, x: i % 2 === 0 ? -50 : 50 }, {
+          opacity: 1, x: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' }
         })
       })
 
     }, mainRef)
-
-    return () => {
-      ctx.revert()
-      // ScrollTrigger.getAll().forEach((t) => t.kill())
-    }
+    return () => ctx.revert()
   }, [])
 
   return (
-    <div className='sub_layout aboutus' ref={mainRef}>
-      <div>
-        <div className='sub_visual'>
-          <div className='sub_visual_bg'></div>
-          <div className='container'>
-            <h3 data-text='ABOUT US'>ABOUT US</h3>
-            <p>Your Trusted Partner in Aviation Excellence</p>
+    <div className='premium_main' ref={mainRef}>
+      
+      {/* ── HERO ── */}
+      <section className='premium_hero' style={{ minHeight: '600px', height: '60vh' }}>
+        <div 
+          className='premium_hero_bg' 
+          style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&q=80")' }}>
+        </div>
+        <div className='premium_hero_overlay'></div>
+        
+        <div className='premium_hero_content'>
+          <div className='premium_badge'>About Interlink Avia</div>
+          <h1 className='premium_title g_text_lux'>Your <span className='accent g_text_accent'>Trusted</span> Partner</h1>
+        </div>
+      </section>
+
+      {/* ── VISION ── */}
+      <section className='premium_section vision_trigger' style={{ textAlign: 'center', position: 'relative', color: 'var(--text-main)', paddingBottom: '6rem' }}>
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url("https://images.unsplash.com/photo-1559080415-99d799d5d8cd?auto=format&fit=crop&q=80")', backgroundSize: 'cover', backgroundAttachment: 'fixed', backgroundPosition: 'center', filter: 'brightness(0.3) grayscale(20%)' }}></div>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, var(--dark-bg) 0%, transparent 20%, transparent 80%, var(--dark-bg) 100%)' }}></div>
+        <div className='container' style={{ maxWidth: '900px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
+          <span className='premium_section_eyebrow' style={{ color: 'var(--vip-green)' }}>The Standard of Excellence</span>
+          <h2 className='premium_section_title g_text_lux' style={{ marginBottom: '4rem', fontSize: '4.8rem' }}>
+            Providing the highest standards of aviation <span className='g_text_accent'>service & support.</span>
+          </h2>
+          <p className='premium_subtitle' style={{ fontSize: '1.8rem', color: 'rgba(255,255,255,0.7)' }}>
+            INTERLINK AVIA operates as an air charter sales, full-service ground handling, and comprehensive flight support company. With our headquarters and 24/7 operations center positioned in Seoul, we maintain a robust network of aviation professionals ready to serve our discerning clients on a global scale.
+          </p>
+        </div>
+      </section>
+
+      {/* ── IMAGE MARQUEE SLIDER ── */}
+      <section style={{ overflow: 'hidden', paddingTop: '4rem', paddingBottom: '16rem', background: 'var(--dark-bg)' }}>
+        <style dangerouslySetInnerHTML={{ __html: `
+          @keyframes marqueeSlide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .marquee_track {
+            display: flex;
+            width: max-content;
+            animation: marqueeSlide 35s linear infinite;
+          }
+          .marquee_track:hover {
+            animation-play-state: paused;
+          }
+        `}} />
+        <div className='marquee_track'>
+          {[...marqueeImages, ...marqueeImages].map((img, i) => (
+            <div key={i} style={{ width: '400px', height: '280px', flexShrink: 0, marginRight: '3rem', borderRadius: '1.2rem', overflow: 'hidden' }}>
+              <img src={img} alt='Charter Aviation' style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.8)', transition: 'filter 0.3s ease' }} onMouseOver={e => e.currentTarget.style.filter = 'brightness(1)'} onMouseOut={e => e.currentTarget.style.filter = 'brightness(0.8)'} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── VALUES ── */}
+      <section className='premium_section'>
+        <div className='premium_section_header'>
+          <span className='premium_section_eyebrow'>Our Core Pillars</span>
+          <h2 className='premium_section_title g_text_lux'>What Defines Us</h2>
+        </div>
+        
+        <div className='bento_grid'>
+          {values.map((v, i) => (
+            <div className='bento_item span-6' key={i}>
+              <div className='bento_icon'>
+                <span style={{fontWeight: 700, fontSize: '2rem'}}>{v.num}</span>
+              </div>
+              <h3 className='bento_title g_text_lux'>{v.title}</h3>
+              <p className='bento_desc'>{v.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── TIMELINE ── */}
+      <section className='premium_section' style={{ position: 'relative' }}>
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url("https://images.unsplash.com/photo-1540961314450-427fcd881bf6?auto=format&fit=crop&q=80")', backgroundSize: 'cover', backgroundAttachment: 'fixed', backgroundPosition: 'center', filter: 'brightness(0.2)' }}></div>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, var(--dark-bg) 0%, transparent 20%, transparent 80%, var(--dark-bg) 100%)' }}></div>
+        
+        <div className='container' style={{ position: 'relative', zIndex: 10 }}>
+          <div className='premium_section_header'>
+            <span className='premium_section_eyebrow'>Milestones</span>
+            <h2 className='premium_section_title g_text_lux'>Our Journey</h2>
+          </div>
+
+          <div className='p_timeline'>
+            {history.map((item, i) => (
+              <div className='p_timeline_item' key={i}>
+                <div className='p_timeline_dot' style={{ background: 'var(--vip-green)', boxShadow: '0 0 10px rgba(130, 174, 64, 0.5)' }}></div>
+                <div className='p_time_content' style={{ background: 'var(--vip-glass)', border: '1px solid var(--vip-glass-border)', padding: '2.4rem', borderRadius: '1.2rem', backdropFilter: 'blur(10px)' }}>
+                  <div className='p_time_year g_text_lux' style={{ color: 'var(--text-main)' }}>{item.year}</div>
+                  <p className='bento_desc' style={{ margin: 0 }}>{item.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-      <div className='sub_content'>
-        <section>
-          <div className='bg_top'>
-            <div className='bg'></div>
-          </div>
-          <div className='container'>
-            {/* .primary-clr 같은 span 클래스는 보존됩니다 */}
-            <p className='intro_txt'>
-              Providing&nbsp;
-              <span className='primary-clr'>Cutting-Edge Technology</span>
-              &nbsp;and&nbsp;
-              <span className='primary-clr'>Top-Tier Services</span>
-              &nbsp;to Address Global Customer Challenges
-            </p>
+      </section>
 
-            <div className='card_list'>
-              <div className='card'>
-                <div className='title'>Technology</div>
-                <div className='txt'>
-                  INTERLINK AVIA is an air charter sales, full-service ground
-                  handling, and flight support company that operates across
-                  Korea. With our headquarters and 24/7 operations center based
-                  in Seoul, we have a robust network of aviation ground support
-                  professionals available to offer a wide range of services to
-                  suit the needs of our discerning clients. We specialize in
-                  handling all types of ad hoc, private, and charter flights.
-                </div>
-              </div>
-              <div className='card'>
-                <div className='title'>GSA Service</div>
-                <div className='txt'>
-                  INTERLINK AVIA provides GSA services in Korea for passenger &
-                  cargo sales for Russian air companies such as Yakutia Air,
-                  Ministry for Emergency Situations of Russia, and Atlant-Soyuz
-                  Air.
-                  <br />
-                  <br />
-                  We&#39;ve built a loyal group of clients who have chosen to
-                  work with us because we provide the best combination of
-                  service and pricing.
-                </div>
-              </div>
-              <div className='card'>
-                <div className='title'>Customer Service</div>
-                <div className='txt'>
-                  Every flight, aircraft, and crew receives the same exceptional
-                  service and attention to detail that only VIP clients receive
-                  with other handlers. We are experts in the region and know how
-                  best to get things done quickly, efficiently, and accurately.
-                  Because we are local, we have the best-negotiated discounts
-                  with the vendors and facilities we coordinate. Our staff are
-                  trained to the highest airport operational, safety, and
-                  quality standards.
-                  <br />
-                  <br />
-                  Each and every member of our team is professional, dedicated,
-                  and experienced — ensuring that your aircraft and crew receive
-                  the highest quality of service for smooth arrivals and
-                  departures every time.
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
     </div>
   )
 }
+
