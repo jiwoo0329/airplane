@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -168,11 +168,11 @@ export default function Home () {
           <p className='hero_lead'>{t('home.hero.lead')}</p>
 
           <div className='hero_actions'>
-            <Link href='/contact' className='btn btn--primary btn--lg'>
+            <Link href='/contact' className='btn btn--primary'>
               <span className='btn_label'>{t('home.hero.primary')}</span>
               <ArrowRight aria-hidden />
             </Link>
-            <Link href='/about-us' className='btn btn--outline btn--lg hero_btn_ghost'>
+            <Link href='/about-us' className='btn btn--outline hero_btn_ghost'>
               <span className='btn_label'>{t('home.hero.secondary')}</span>
             </Link>
           </div>
@@ -180,7 +180,7 @@ export default function Home () {
 
         <div className='hero_foot container container--wide'>
           <span className='hero_scroll'>
-            <ArrowDown aria-hidden />
+            <span className='hero_scroll_track' aria-hidden />
             {t('home.hero.scroll')}
           </span>
           <span className='hero_brandline'>{t('brand.tagline')}</span>
@@ -302,7 +302,7 @@ export default function Home () {
             {strengths.map(item => (
               <li className='strength_item reveal_item' key={item.index}>
                 <span className='strength_index'>{item.index}</span>
-                <h3 className='strength_title t-h4'>{item.title}</h3>
+                <h3 className='strength_title'>{item.title}</h3>
                 <p className='strength_sub'>{item.titleKo}</p>
                 <p className='strength_desc t-sm'>{item.desc}</p>
               </li>
@@ -330,11 +330,11 @@ export default function Home () {
           <p className='t-lead reveal'>{t('home.cta.lead')}</p>
 
           <div className='home_cta_actions reveal'>
-            <Link href='/contact' className='btn btn--primary btn--lg'>
+            <Link href='/contact' className='btn btn--primary'>
               <span className='btn_label'>{t('home.cta.action')}</span>
               <ArrowRight aria-hidden />
             </Link>
-            <a href='mailto:sel@interlinkair.com' className='btn btn--outline btn--lg'>
+            <a href='mailto:sel@interlinkair.com' className='btn btn--outline'>
               <Mail aria-hidden />
               <span className='btn_label'>{t('home.cta.email')}</span>
             </a>

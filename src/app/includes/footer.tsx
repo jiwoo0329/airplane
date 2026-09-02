@@ -19,6 +19,9 @@ export default function Footer () {
 
   return (
     <footer className='site_footer' id='site_footer'>
+      {/* 동심원 모티프 — 관제 레이더를 연상시키는 정적 장식 */}
+      <span className='footer_motif' aria-hidden />
+
       <div className='container container--wide'>
         <div className='footer_top'>
           <div className='footer_brand reveal'>

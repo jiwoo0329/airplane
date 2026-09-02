@@ -76,8 +76,9 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
 }
 
 .hero_title {
-  max-width: 17ch;
-  line-height: 1.14;
+  max-width: 20ch;
+  font-size: clamp(1.875rem, 1.36rem + 2.15vw, 3.25rem); /* 30 → 52 */
+  line-height: 1.2;
   color: #ffffff;
   text-wrap: balance;
 }
@@ -94,10 +95,10 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
 }
 
 .hero_lead {
-  max-width: 46ch;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-loose);
-  color: rgba(255, 255, 255, 0.76);
+  max-width: 52ch;
+  font-size: clamp(0.9375rem, 0.9rem + 0.19vw, 1.0625rem); /* 15 → 17 */
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.78);
   white-space: pre-line;
   opacity: 0;
 }
@@ -107,6 +108,21 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
   flex-wrap: wrap;
   gap: var(--sp-3);
   margin-top: var(--sp-4);
+}
+
+/* 어두운 화면에서는 딥 그린이 가라앉으므로 밝은 브랜드 그린을 씁니다 */
+.hero_actions .btn { min-width: 170px; }
+
+.hero_actions .btn--primary {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+  color: #0d1206;
+}
+
+.hero_actions .btn--primary:hover,
+.hero_actions .btn--primary:focus-visible {
+  background: var(--brand-300);
+  border-color: var(--brand-300);
 }
 
 /* 어두운 배경 위 아웃라인 버튼 — 흰 선으로 반전 */
@@ -139,18 +155,33 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
 .hero_scroll {
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-eyebrow);
+  gap: var(--sp-3);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.68);
 }
 
-.hero_scroll svg {
-  width: 15px;
-  height: 15px;
-  animation: heroScrollHint 2.2s var(--ease-inout) infinite;
+.hero_scroll_track {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  flex: none;
+}
+
+.hero_scroll_track::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 40%;
+  background: #ffffff;
+  animation: heroScrollHint 2.4s var(--ease-inout) infinite;
 }
 
 .hero_brandline {
@@ -162,8 +193,10 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
 }
 
 @keyframes heroScrollHint {
-  0%, 100% { transform: translateY(0); opacity: 0.6; }
-  50%      { transform: translateY(5px); opacity: 1; }
+  0%   { transform: translateY(-100%); opacity: 0; }
+  35%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translateY(250%); opacity: 0; }
 }
 
 @media (max-width: 768px) {
@@ -462,7 +495,11 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
   border-color: var(--accent);
 }
 
-.strength_title { color: var(--fg); }
+.strength_title {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); /* 20 → 28 */
+  line-height: 1.3;
+  color: var(--fg);
+}
 
 .strength_sub {
   font-size: var(--fs-xs);

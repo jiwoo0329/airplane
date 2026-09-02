@@ -31,13 +31,13 @@
   color: #ffffff;
 }
 
-/* 스크롤 후 — 유리 표면 + 본문 색 */
+/* 스크롤 후 — 불투명 면 + 얇은 하단 선.
+   반투명 유리는 배경이 비쳐 정보가 흔들리므로 기업 사이트에서는 불투명을 씁니다. */
 .site_header.is-scrolled {
   height: 74px;
-  background: var(--glass);
-  border-bottom-color: var(--glass-line);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  background: var(--surface);
+  border-bottom-color: var(--line);
+  box-shadow: var(--shadow-xs);
   color: var(--fg);
 }
 
@@ -68,8 +68,8 @@
 .brand_logo {
   position: relative;
   display: block;
-  width: 184px;
-  height: 42px;
+  width: 244px;
+  height: 37px;
 }
 
 .brand_logo img {
@@ -80,6 +80,14 @@
   object-fit: contain;
   object-position: left center;
   transition: opacity var(--dur-base) var(--ease-out);
+}
+
+@media (max-width: 1280px) {
+  .brand_logo { width: 200px; height: 30px; }
+}
+
+@media (max-width: 1024px) {
+  .brand_logo { width: 210px; height: 32px; }
 }
 
 /* 기본: 상단(투명 헤더)에서는 화이트 로고 */
@@ -122,7 +130,8 @@ html[data-theme='dark'] .site_header.is-solid .brand_logo .logo_light { opacity:
   letter-spacing: 0.01em;
   color: currentColor;
   opacity: 0.78;
-  transition: opacity var(--dur-fast) var(--ease-out);
+  transition: opacity var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
 }
 
 .gnb_link::after {
@@ -131,15 +140,22 @@ html[data-theme='dark'] .site_header.is-solid .brand_logo .logo_light { opacity:
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 1px;
-  background: currentColor;
+  height: 2px;
+  background: var(--brand-500);
   transform-origin: right;
   scale: 0 1;
   transition: scale var(--dur-base) var(--ease-out);
 }
 
 .gnb_link:hover,
-.gnb_link:focus-visible { opacity: 1; }
+.gnb_link:focus-visible {
+  opacity: 1;
+  color: var(--accent-ink);
+}
+
+/* 히어로 위(투명 헤더)에서는 밝은 그린이 더 잘 읽힙니다 */
+.site_header.is-top .gnb_link:hover,
+.site_header.is-top .gnb_link:focus-visible { color: var(--brand-300); }
 
 .gnb_link:hover::after,
 .gnb_link:focus-visible::after {
@@ -286,7 +302,7 @@ html[data-theme='dark'] .site_header.is-solid .brand_logo .logo_light { opacity:
 @media (max-width: 480px) {
   .site_header { height: var(--header-h-sm); }
   .site_header.is-scrolled { height: 62px; }
-  .brand_logo { width: 150px; height: 34px; }
+  .brand_logo { width: 172px; height: 26px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -442,6 +458,52 @@ html[data-theme='dark'] .site_header.is-solid .brand_logo .logo_light { opacity:
   padding-top: clamp(4rem, 2.8rem + 5vw, 7rem);
   padding-bottom: var(--sp-8);
   overflow: hidden;
+  isolation: isolate;
+}
+
+/* 최상단 브랜드 라인 — 딥 그린에서 브랜드 그린으로 흐르는 3px 띠 */
+.site_footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--brand-900) 0%,
+    var(--brand-700) 24%,
+    var(--brand-500) 46%,
+    var(--line) 78%,
+    transparent 100%
+  );
+}
+
+/* 항공 모티프 — 우하단 동심원. 장식이지만 소리 내지 않을 만큼만 노출합니다. */
+.footer_motif {
+  position: absolute;
+  right: clamp(-14rem, -8rem - 8vw, -4rem);
+  bottom: clamp(-16rem, -10rem - 8vw, -6rem);
+  z-index: -1;
+  width: clamp(24rem, 18rem + 18vw, 38rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.footer_motif::before,
+.footer_motif::after {
+  content: '';
+  position: absolute;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+}
+
+.footer_motif::before { inset: 13%; }
+
+.footer_motif::after {
+  inset: 28%;
+  border-color: var(--line);
+  border-style: dashed;
 }
 
 .footer_top {
@@ -509,8 +571,8 @@ html[data-theme='dark'] .footer_logo .logo_dark  { opacity: 0; }
 
 .footer_info dt {
   font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.06em;
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.04em;
   color: var(--fg-faint);
   padding-top: 3px;
 }
