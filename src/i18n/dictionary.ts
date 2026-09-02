@@ -56,7 +56,7 @@ const ko = {
   },
 
   footer: {
-    tagline: '세계 어디든, 신뢰할 수 있는\n항공 파트너와 함께 이동하십시오.',
+    tagline: '운항에 필요한 모든 절차를\n한 창구에서 책임집니다.',
     address: '주소',
     addressValue:
       '서울특별시 강서구 양천로 424 데시앙플렉스 718호',
@@ -181,6 +181,190 @@ const ko = {
       action: '문의하기',
       email: '이메일로 문의'
     }
+  },
+
+  about: {
+    hero: {
+      eyebrow: 'About Us',
+      title: '신뢰할 수 있는 항공 파트너',
+      lead: '전세 운항 판매와 지상조업, 운항 지원까지 — 한국 전역에서 하나의 팀이 맡습니다.'
+    },
+
+    intro: {
+      eyebrow: 'Our Promise',
+      lead: '검증된 기술과 최상급 서비스로 전 세계 고객의 과제를 해결합니다.',
+      body:
+        '인터링크 아비아는 서울에 본사와 24시간 운영 센터를 두고 있습니다. 부정기 · 프라이빗 · 전세 운항 전반을 다루며, 항공 지상 지원 인력 네트워크를 통해 고객이 필요로 하는 서비스를 폭넓게 제공합니다.'
+    },
+
+    pillars: {
+      eyebrow: 'What we do',
+      title: '우리가 지키는 세 가지',
+      items: [
+        {
+          index: '01',
+          title: 'Technology',
+          titleSub: '운항 지원 역량',
+          desc:
+            '인터링크 아비아는 한국 전역에서 전세 운항 판매와 지상조업, 운항 지원을 수행합니다. 서울 본사와 24시간 운영 센터를 중심으로 항공 지상 지원 전문 인력 네트워크를 갖추고 있으며, 부정기 · 프라이빗 · 전세 운항 전반을 다룹니다.'
+        },
+        {
+          index: '02',
+          title: 'GSA Service',
+          titleSub: '총판 서비스',
+          desc:
+            'Yakutia Air, Ministry for Emergency Situations of Russia, Atlant-Soyuz Air 등 러시아 항공사의 한국 내 여객 · 화물 총판(GSA) 업무를 수행합니다. 서비스와 가격 조건을 함께 고려해 온 고객들이 인터링크 아비아를 선택해 왔습니다.'
+        },
+        {
+          index: '03',
+          title: 'Customer Service',
+          titleSub: '응대 기준',
+          desc:
+            '모든 항공편과 항공기, 승무원에게 동일한 기준의 서비스를 적용합니다. 지역 사정을 잘 아는 만큼 절차를 빠르고 정확하게 처리하며, 협력 업체 및 시설과의 관계를 바탕으로 조건을 협의합니다. 모든 인력은 공항 운영 · 안전 · 품질 기준에 맞춰 교육받았습니다.'
+        }
+      ]
+    },
+
+    company: {
+      eyebrow: 'Company',
+      title: '회사 정보',
+      rows: [
+        { label: '회사명', value: 'INTERLINK AVIA Co., Ltd.' },
+        { label: '대표', value: '홍영기' },
+        { label: '사업자등록번호', value: '107-87-77437' },
+        { label: '주소', value: '서울특별시 강서구 양천로 424 데시앙플렉스 718호' },
+        { label: '이메일', value: 'sel@interlinkair.com' },
+        { label: '팩스', value: '02-335-6944' }
+      ]
+    }
+  },
+
+  servicesPage: {
+    hero: {
+      eyebrow: 'Charter Services',
+      title: '정기편이 닿지 않는 곳까지',
+      lead: '긴급 화물과 비규격 화물을 위한 전세 운항 솔루션.'
+    },
+
+    intro: {
+      eyebrow: 'Why charter',
+      lead: '일정이 급하거나, 화물이 규격을 벗어날 때.',
+      body:
+        '생산을 멈출 수 없어 화물을 서둘러 보내야 할 때가 있습니다. 크기가 크거나 규격에서 벗어난 화물을 접근이 어려운 목적지까지 옮겨야 할 때도 있습니다. 이처럼 빠른 판단이 필요한 상황에서 전세 화물기가 답이 됩니다.'
+    },
+
+    blocks: {
+      eyebrow: 'Services',
+      title: '전세 운항으로 할 수 있는 일',
+      items: [
+        {
+          index: '01',
+          title: '전세 화물 운송',
+          titleSub: 'Charter Cargo Aircraft Service',
+          desc:
+            '전세편으로 전 세계에 신속하게 운송합니다. 긴급성, 안전성, 시간 절약, 그리고 정기편 시간표에 없는 공항까지 화물을 보낼 수 있다는 점이 전세 화물 운송의 강점입니다. 꼼꼼함과 전문적인 접근, 책임감 있는 운영으로 화물 전세 시장에서 자리를 지켜 왔습니다.',
+          image: '/disc/images/services_bg02.jpg'
+        },
+        {
+          index: '02',
+          title: '다양한 화물 취급 경험',
+          titleSub: 'Diverse Cargo Transport Experience',
+          desc:
+            '2000년 화물 운송 시장에 진입한 이래 동물, 항공기 엔진, 자동차, 조립 라인용 부품, 부패성 화물, 고가 화물의 운송 경험을 쌓았습니다. 국제 안전 기준상 이러한 특성을 가진 화물은 화물기로 운송해야 합니다. 고객의 운영이 멈추지 않도록 시간을 아껴 드립니다.',
+          image: '/disc/images/services_bg01.jpg'
+        }
+      ]
+    },
+
+    cargo: {
+      eyebrow: 'Cargo we handle',
+      title: '취급 화물',
+      lead: '국제 안전 기준에 따라 화물기로 운송해야 하는 품목들입니다.',
+      items: ['동물', '항공기 엔진', '자동차', '조립 라인용 부품', '부패성 화물', '고가 화물']
+    }
+  },
+
+  handlingPage: {
+    hero: {
+      eyebrow: 'Aircraft Handling',
+      title: '이륙 전부터 착륙 이후까지',
+      lead: '운항 허가, 지상조업, 급유 — 여정의 모든 요소를 단일 창구로 조율합니다.'
+    },
+
+    sections: {
+      eyebrow: 'Services',
+      title: '지상에서 필요한 모든 것',
+      items: [
+        {
+          index: '01',
+          title: 'Permits',
+          titleSub: '운항 허가',
+          desc:
+            '운항을 준비할 때는 영공을 통과하거나 착륙할 각 국가의 요건을 먼저 파악해야 합니다. 운항 형태에 따라 국가별로 요구하는 행정 절차가 다릅니다. 허가를 빠르게 받으려면 국가 간 관계와 국제 협약을 이해해야 하고, 허가를 발급하는 담당자에게 닿는 소통 경로와 신뢰 관계가 필요합니다. 인터링크 아비아는 고객의 요청을 신속하고 정확하게 처리할 수 있는 자원을 갖추고 있습니다.',
+          image: '/disc/images/bg_window.jpg',
+          items: ['영공 통과 허가', '외교적 클리어런스', '착륙 허가', '공항 슬롯']
+        },
+        {
+          index: '02',
+          title: 'Ground Handling',
+          titleSub: '지상조업',
+          desc:
+            '계획 수립부터 이륙과 착륙, 그 이후까지 여정의 세부 사항을 인터링크 아비아가 맡습니다. 모든 요소를 하나의 창구에서 조율해 매번 같은 기준의 경험을 제공합니다.',
+          image: '/disc/images/bg_ground-handling.jpg',
+          items: []
+        },
+        {
+          index: '03',
+          title: 'Fuel Services',
+          titleSub: '급유',
+          desc:
+            '프라이빗 제트부터 여객기, 화물기까지 기종을 가리지 않고 급유합니다. 국내 공급사를 잘 알고 있어 고객에게 가능한 조건을 협의할 수 있습니다. 국내 어느 공항에서든 급유 차량 순서를 기다리지 않고 서비스를 받을 수 있습니다.',
+          image: '/disc/images/bg_fuel-services.jpg',
+          items: ['우선 급유 서비스', '급유량에 따른 볼륨 할인', '계약 단가 적용']
+        }
+      ]
+    }
+  },
+
+  contactPage: {
+    hero: {
+      eyebrow: 'Contact Us',
+      title: '문의를 남겨 주십시오',
+      lead: '모든 문의와 요청에 신속하게 회신드립니다.'
+    },
+
+    info: {
+      eyebrow: 'Get in touch',
+      title: '연락처',
+      items: [
+        {
+          label: 'Headquarters',
+          title: '본사',
+          lines: ['서울특별시 강서구 양천로 424', '데시앙플렉스 718호']
+        },
+        {
+          label: 'Tel / Fax',
+          title: '전화 · 팩스',
+          lines: ['Tel. +82 2 335 6944', 'Fax. +82 504 066 6944']
+        },
+        {
+          label: 'Email',
+          title: '이메일',
+          lines: ['sel@interlinkair.com']
+        },
+        {
+          label: 'Operations',
+          title: '운영',
+          lines: ['서울 본사 · 24시간 운영 센터']
+        }
+      ]
+    },
+
+    map: {
+      eyebrow: 'Location',
+      title: '오시는 길',
+      lead: '서울 강서구 양천로 424 데시앙플렉스 718호'
+    }
   }
 } as const
 
@@ -224,7 +408,7 @@ const en = {
   },
 
   footer: {
-    tagline: 'Connecting you anywhere in the world,\nwith a partner you can rely on.',
+    tagline: 'Every step of your flight,\nhandled through one point of contact.',
     address: 'Address',
     addressValue:
       '718, Desian Flex Building, 424, Yangcheon-ro, Gangseo-gu, Seoul, Rep. of Korea',
@@ -348,6 +532,203 @@ const en = {
       lead: 'Send us the route, the schedule and the cargo details, and we will come back with the options available.',
       action: 'Contact us',
       email: 'Email us'
+    }
+  },
+
+  about: {
+    hero: {
+      eyebrow: 'About Us',
+      title: 'Your trusted partner in aviation',
+      lead: 'Charter sales, ground handling and flight support — handled by one team across Korea.'
+    },
+
+    intro: {
+      eyebrow: 'Our Promise',
+      lead: 'Providing cutting-edge technology and top-tier services to address global customer challenges.',
+      body:
+        'Interlink Avia is headquartered in Seoul with a 24/7 operations centre. We specialise in ad hoc, private and charter flights, and draw on a network of aviation ground support professionals to offer a wide range of services.'
+    },
+
+    pillars: {
+      eyebrow: 'What we do',
+      title: 'Three things we hold to',
+      items: [
+        {
+          index: '01',
+          title: 'Technology',
+          titleSub: 'Flight support capability',
+          desc:
+            'Interlink Avia is an air charter sales, full-service ground handling and flight support company operating across Korea. With headquarters and a 24/7 operations centre in Seoul, we have a network of aviation ground support professionals and specialise in ad hoc, private and charter flights.'
+        },
+        {
+          index: '02',
+          title: 'GSA Service',
+          titleSub: 'General sales agency',
+          desc:
+            'We provide GSA services in Korea for passenger and cargo sales on behalf of Russian carriers including Yakutia Air, the Ministry for Emergency Situations of Russia and Atlant-Soyuz Air. Clients stay with us for the combination of service and pricing we offer.'
+        },
+        {
+          index: '03',
+          title: 'Customer Service',
+          titleSub: 'How we respond',
+          desc:
+            'Every flight, aircraft and crew receives the same attention to detail. We know the region and get things done quickly and accurately, and our relationships with vendors and facilities let us negotiate the terms we coordinate. Our staff are trained to airport operational, safety and quality standards.'
+        }
+      ]
+    },
+
+    company: {
+      eyebrow: 'Company',
+      title: 'Company details',
+      rows: [
+        { label: 'Company', value: 'INTERLINK AVIA Co., Ltd.' },
+        { label: 'CEO', value: 'Hong Young-ki' },
+        { label: 'Business Reg. No.', value: '107-87-77437' },
+        {
+          label: 'Address',
+          value: '718, Desian Flex Building, 424, Yangcheon-ro, Gangseo-gu, Seoul, Rep. of Korea'
+        },
+        { label: 'Email', value: 'sel@interlinkair.com' },
+        { label: 'Fax', value: '+82 2 335 6944' }
+      ]
+    }
+  },
+
+  servicesPage: {
+    hero: {
+      eyebrow: 'Charter Services',
+      title: 'Beyond the reach of scheduled flights',
+      lead: 'Charter solutions for urgent shipments and non-standard loads.'
+    },
+
+    intro: {
+      eyebrow: 'Why charter',
+      lead: 'When the schedule is tight, or the cargo will not fit the standard.',
+      body:
+        'You may need to deliver cargo urgently to avoid suspension of production. You may have large-size or non-standard loads that need to reach a hard-to-reach destination. In these and many other situations that call for a fast solution, a cargo charter is the answer.'
+    },
+
+    blocks: {
+      eyebrow: 'Services',
+      title: 'What a charter makes possible',
+      items: [
+        {
+          index: '01',
+          title: 'Charter cargo transport',
+          titleSub: 'Charter Cargo Aircraft Service',
+          desc:
+            'We provide swift worldwide transportation by charter flights. Urgency, safety, time saving and the ability to deliver cargo to airports outside scheduled timetables are the main advantages of the cargo charter. Diligence, a professional approach and responsible operation have kept us in this market.',
+          image: '/disc/images/services_bg02.jpg'
+        },
+        {
+          index: '02',
+          title: 'Diverse cargo experience',
+          titleSub: 'Diverse Cargo Transport Experience',
+          desc:
+            'Since entering the cargo transportation market in 2000, we have carried animals, aircraft engines, motor vehicles, spare parts for continuous assembly line production, and perishable and valuable cargoes. International safety requirements mean loads with such features must travel by cargo aircraft. We keep your own operations running and save your time.',
+          image: '/disc/images/services_bg01.jpg'
+        }
+      ]
+    },
+
+    cargo: {
+      eyebrow: 'Cargo we handle',
+      title: 'Cargo types',
+      lead: 'Loads that international safety requirements place on a cargo aircraft.',
+      items: [
+        'Animals',
+        'Aircraft engines',
+        'Motor vehicles',
+        'Assembly line spare parts',
+        'Perishable cargo',
+        'Valuable cargo'
+      ]
+    }
+  },
+
+  handlingPage: {
+    hero: {
+      eyebrow: 'Aircraft Handling',
+      title: 'From before take-off to after landing',
+      lead: 'Permits, ground handling and fuel — every element coordinated through one point of contact.'
+    },
+
+    sections: {
+      eyebrow: 'Services',
+      title: 'Everything needed on the ground',
+      items: [
+        {
+          index: '01',
+          title: 'Permits',
+          titleSub: 'Clearances and slots',
+          desc:
+            'When preparing to operate a flight it is essential to understand the requirements of each country you need to overfly or land in, and the bureaucratic demands that follow from the type of flight. Obtaining quick clearances depends on understanding political status and international treaties, and on trusted communication channels reaching the person who issues them. At Interlink Avia we have the resources to fulfil your request quickly and efficiently.',
+          image: '/disc/images/bg_window.jpg',
+          items: ['Overflying permits', 'Diplomatic clearances', 'Landing permits', 'Airport slots']
+        },
+        {
+          index: '02',
+          title: 'Ground Handling',
+          titleSub: 'Full-service handling',
+          desc:
+            'Interlink Avia can take care of all the details of your trip from planning to take-off, landing and beyond. Our services provide a consistent experience and a single point of contact for coordination of every element of the trip.',
+          image: '/disc/images/bg_ground-handling.jpg',
+          items: []
+        },
+        {
+          index: '03',
+          title: 'Fuel Services',
+          titleSub: 'Refuelling',
+          desc:
+            'We can fuel any size of aircraft, from private jets to airliners and cargo freighters. We know the local suppliers and negotiate the fuel terms available to our customers. Whichever airport you visit in Korea, you receive the service without waiting your turn at the fuel truck.',
+          image: '/disc/images/bg_fuel-services.jpg',
+          items: ['Priority fuel service', 'Volume discounts based on quantity', 'Contract rates']
+        }
+      ]
+    }
+  },
+
+  contactPage: {
+    hero: {
+      eyebrow: 'Contact Us',
+      title: 'Send us your request',
+      lead: 'We respond promptly to all inquiries and requests.'
+    },
+
+    info: {
+      eyebrow: 'Get in touch',
+      title: 'Contact details',
+      items: [
+        {
+          label: 'Headquarters',
+          title: 'Head office',
+          lines: [
+            '718, Desian Flex Building, 424, Yangcheon-ro',
+            'Gangseo-gu, Seoul, Rep. of Korea'
+          ]
+        },
+        {
+          label: 'Tel / Fax',
+          title: 'Phone and fax',
+          lines: ['Tel. +82 2 335 6944', 'Fax. +82 504 066 6944']
+        },
+        {
+          label: 'Email',
+          title: 'Email',
+          lines: ['sel@interlinkair.com']
+        },
+        {
+          label: 'Operations',
+          title: 'Operations',
+          lines: ['Seoul headquarters and 24/7 operations centre']
+        }
+      ]
+    },
+
+    map: {
+      eyebrow: 'Location',
+      title: 'How to find us',
+      lead: '718, Desian Flex Building, 424, Yangcheon-ro, Gangseo-gu, Seoul'
     }
   }
 } as const

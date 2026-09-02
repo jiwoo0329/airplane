@@ -523,10 +523,10 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
 }
 
 /* --------------------------------------------------------------------------
-   CTA
+   CTA band (공통)
    -------------------------------------------------------------------------- */
 
-.home_cta {
+.cta_band {
   position: relative;
   padding-block: clamp(6rem, 4rem + 8vw, 11rem);
   overflow: hidden;
@@ -535,15 +535,15 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
   isolation: isolate;
 }
 
-.home_cta_bg { position: absolute; inset: 0; z-index: -1; }
+.cta_band_bg { position: absolute; inset: 0; z-index: -1; }
 
-.home_cta_scrim {
+.cta_band_scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, rgba(6, 9, 4, 0.78) 0%, rgba(6, 9, 4, 0.88) 100%);
 }
 
-.home_cta_inner {
+.cta_band_inner {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -551,11 +551,11 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
   text-align: center;
 }
 
-.home_cta_inner .eyebrow { color: var(--brand-300); }
-.home_cta_inner h2 { color: #ffffff; max-width: 18ch; text-wrap: balance; }
-.home_cta_inner .t-lead { max-width: 52ch; color: rgba(255, 255, 255, 0.76); }
+.cta_band_inner .eyebrow { color: var(--brand-300); }
+.cta_band_inner h2 { color: #ffffff; max-width: 18ch; text-wrap: balance; }
+.cta_band_inner .t-lead { max-width: 52ch; color: rgba(255, 255, 255, 0.76); }
 
-.home_cta_actions {
+.cta_band_actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -563,14 +563,14 @@ body[data-header-mode='solid'] #main { padding-top: var(--header-h); }
   margin-top: var(--sp-4);
 }
 
-.home_cta_actions .btn--outline {
+.cta_band_actions .btn--outline {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.45);
   color: #ffffff;
 }
 
-.home_cta_actions .btn--outline:hover,
-.home_cta_actions .btn--outline:focus-visible {
+.cta_band_actions .btn--outline:hover,
+.cta_band_actions .btn--outline:focus-visible {
   background: #ffffff;
   border-color: #ffffff;
   color: var(--n-950);

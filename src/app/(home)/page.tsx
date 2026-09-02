@@ -3,11 +3,12 @@
 import { Fragment, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
+import CtaBand from '@/components/ui/CtaBand'
 import { useI18n } from '@/i18n/LocaleProvider'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -302,36 +303,7 @@ export default function Home () {
         </div>
       </section>
 
-      {/* ============================= CTA ============================ */}
-      <section className='home_cta' id='home-cta'>
-        <div className='home_cta_bg'>
-          <Image
-            src='/disc/images/bg_connectsWorld.jpg'
-            alt=''
-            fill
-            sizes='100vw'
-            style={{ objectFit: 'cover' }}
-          />
-          <span className='home_cta_scrim' aria-hidden />
-        </div>
-
-        <div className='container home_cta_inner'>
-          <p className='eyebrow reveal'>{t('home.cta.eyebrow')}</p>
-          <h2 className='t-h1 reveal'>{t('home.cta.title')}</h2>
-          <p className='t-lead reveal'>{t('home.cta.lead')}</p>
-
-          <div className='home_cta_actions reveal'>
-            <Link href='/contact' className='btn btn--primary'>
-              <span className='btn_label'>{t('home.cta.action')}</span>
-              <ArrowRight aria-hidden />
-            </Link>
-            <a href='mailto:sel@interlinkair.com' className='btn btn--outline'>
-              <Mail aria-hidden />
-              <span className='btn_label'>{t('home.cta.email')}</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaBand />
     </div>
   )
 }

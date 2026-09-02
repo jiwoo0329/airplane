@@ -13,6 +13,7 @@ import '../../public/disc/css/base.css'
 import '../../public/disc/css/components.css'
 import '../../public/disc/css/layout.css'
 import '../../public/disc/css/pages.css'
+import '../../public/disc/css/subpages.css'
 
 import Header from './includes/header'
 import Footer from './includes/footer'
